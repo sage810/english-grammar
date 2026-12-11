@@ -43,7 +43,7 @@
   .subject-head .big{font-size:28px;line-height:1}
   .subject-head h2{margin:0;font-size:26px;line-height:1.2}
   .subject-head .meta{margin-left:auto;font-size:15px}
-  /* 단원 상자 + 표 (시안 D): 번호 | 주제 | 토익 포인트 */
+  /* 단원 상자 + 두 단 목록 (시안 B): 번호 · 주제 · 별. 창이 넓으면 주제가 두 단으로 흐른다 */
   .area{margin-top:24px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:5px 5px 0 var(--sh);overflow:hidden}
   .area-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;border-bottom:3px solid var(--ink);background:var(--tint)}
   .area-head .no{font-size:18px}
@@ -52,39 +52,33 @@
   .area-head .cnt{margin-left:auto;padding:4px 8px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:13px;line-height:1;white-space:nowrap}
   .area-head .tagline{font-size:14px;color:var(--muted);text-wrap:pretty}
   .area-desc{margin:0;padding:12px 16px;border-bottom:2px dashed var(--guide);font-size:15px;text-wrap:pretty}
-  .cols,.item{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr)}
-  .cols{padding:8px 16px;border-bottom:2px solid var(--ink);background:var(--soft);font-size:14px;color:var(--muted)}
-  .rows{list-style:none;margin:0;padding:0}
-  .item{align-items:start;padding:14px 16px;scroll-margin-top:16px}
+  .window{container-type:inline-size}
+  .rows{list-style:none;margin:0;padding:6px 0}
+  .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:44px;padding:6px 16px;break-inside:avoid;scroll-margin-top:16px}
   .item:target{background:var(--tint)}
-  .item > .no{padding-top:2px;font-size:15px;color:var(--muted)}
-  .item .body{min-width:0;display:flex;flex-direction:column;gap:8px;padding-right:20px}
-  .item .head{display:flex;align-items:flex-start;gap:12px}
-  .item .name{flex:0 1 auto;min-width:0;font-family:'Maplestory',sans-serif;font-size:16px;font-weight:700;line-height:1.55;text-wrap:pretty;text-decoration:none}
+  .item > .no{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .item .what{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .item .name{font-family:'Maplestory',sans-serif;font-size:16px;font-weight:700;line-height:1.5;text-wrap:pretty;text-decoration:none}
   .item a.name{text-decoration:underline;text-decoration-color:var(--guide);text-decoration-thickness:2px;text-underline-offset:4px}
-  .soon{flex:none;margin-left:auto;margin-top:2px;padding:4px 8px;border:2px dashed #8b7cb8;border-radius:6px;font-size:12px;line-height:1;color:var(--muted);white-space:nowrap}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-  .tags li{padding:4px 8px;border:2px solid var(--accent);border-radius:6px;background:var(--tint);font-size:13px;line-height:1.3}
-  /* 중요도 별: ★5 는 묶음 색으로 채우고 이름에 형광펜 */
-  .tags li.star{letter-spacing:1px}
-  .tags li.hot{background:var(--accent);border-color:var(--ink)}
+  .lc{padding:2px 6px;border:2px solid var(--accent);border-radius:6px;background:var(--tint);font-size:12px;line-height:1.3}
+  /* 중요도 별 다섯 개(채운 별 = 점수). ★5 주제는 이름에 묶음 색 형광펜 */
+  .stars{display:inline-flex;gap:2px;flex:none}
+  .stars svg{width:15px;height:15px;stroke-linejoin:round}
+  .stars .on{fill:var(--ink);stroke:var(--ink);stroke-width:1}
+  .stars .off{fill:none;stroke:#8b7cb8;stroke-width:1.3}
   .item.top .name{background:linear-gradient(transparent 62%,var(--accent) 62%)}
   .notice.tip{margin:24px 0 0}
-  .det{min-width:0;margin:0;padding:0 0 0 16px;list-style:none;border-left:2px dashed var(--guide);display:flex;flex-direction:column;gap:4px}
-  .det li{font-size:15px;line-height:1.6;text-wrap:pretty}
-  .det .none{font-size:15px;color:#8b7cb8}
+  @container (min-width:720px){
+    .rows{columns:2;column-gap:0;column-rule:2px dashed var(--guide)}
+  }
   /* 마우스가 있는 기기에서만 — 휴대폰에서 누른 뒤 색이 남지 않게 */
   @media (hover:hover){
     .tab[aria-selected="false"]:hover{background:var(--soft)}
     .item a.name:hover,.area-head h3 a:hover{text-decoration-color:var(--ink)}
   }
   @media (max-width:640px){
-    .cols{display:none}
-    .item{grid-template-columns:44px minmax(0,1fr);row-gap:8px;padding:12px}
+    .item{grid-template-columns:40px minmax(0,1fr) auto;padding:6px 12px}
     .item > .no{font-size:13px}
-    .item .body{padding-right:0}
-    .det{grid-column:2;padding:8px 0 0 12px;border-left:0;border-top:2px dashed var(--guide)}
-    .det.empty{display:none}
   }
   @media (max-width:520px){
     body{padding:12px 12px 32px}
@@ -113,646 +107,218 @@
     </div>
   </div>
   <main>
-    <p class="notice">16단원 · 주제 103개를 앞 단원을 알아야 다음 단원이 이해되는 순서로 놓았어요. 별은 토익 Part 5·6 출제 경향으로 붙인 중요도(공식 통계가 아니라 참고용), ‘LC’는 듣기 Part 1·2에서 주로 중요한 주제예요. 정리한 노트가 있는 단원·주제는 이름을 누르면 노트로 가고(한 단원이 한 페이지), 아직 없는 것은 ‘준비 중’이에요.</p>
+    <p class="notice">16단원 · 주제 103개를 앞 단원을 알아야 다음 단원이 이해되는 순서로 놓았어요. 별은 토익 Part 5·6 출제 경향으로 붙인 중요도(공식 통계가 아니라 참고용), ‘LC’는 듣기 Part 1·2에서 주로 중요한 주제예요. 정리한 노트가 있는 단원·주제는 이름에 밑줄이 있고, 누르면 노트로 가요(한 단원이 한 페이지).</p>
     <section class="panel" id="p-basic" role="tabpanel" aria-labelledby="t-basic" style="--accent:#a9dce4;--tint:#e3f3f6">
       <div class="subject-head"><span class="big cr">1~3단원</span><h2 class="cr">품사와 문장</h2><span class="meta">3개 단원 · 주제 31개</span></div>
       <section class="area" id="u-1">
-        <div class="area-head"><span class="no cr">1단원</span><h3 class="cr">품사</h3><span class="tagline">단어마다 들어갈 자리가 있다</span><span class="cnt">14개</span></div>
+        <div class="area-head"><span class="no cr">1단원</span><h3 class="cr">품사</h3><span class="tagline">단어마다 들어갈 자리가 있다</span><span class="cnt">노트 0 / 14</span></div>
         <p class="area-desc">명사부터 부사까지, 단어가 문장에서 어느 자리에 오는지 먼저 익혀요. 토익 Part 5의 기본이에요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item top" id="i-1-1"><span class="no cr">1.1</span><div class="body">
-            <div class="head"><span class="name">명사 자리</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>관사·소유격·형용사 뒤, 전치사 뒤, 주어·목적어 자리</li></ul></li>
-          <li class="item" id="i-1-2"><span class="no cr">1.2</span><div class="body">
-            <div class="head"><span class="name">사람명사 vs 사물·추상명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>applicant vs application, attendee vs attendance</li></ul></li>
-          <li class="item" id="i-1-3"><span class="no cr">1.3</span><div class="body">
-            <div class="head"><span class="name">가산/불가산 명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>a/an을 붙일 수 있는지, 복수형이 되는지. information·equipment는 불가산</li></ul></li>
-          <li class="item" id="i-1-4"><span class="no cr">1.4</span><div class="body">
-            <div class="head"><span class="name">복합명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>safety regulations, customer satisfaction (앞 명사는 단수 형태 유지)</li></ul></li>
-          <li class="item" id="i-1-5"><span class="no cr">1.5</span><div class="body">
-            <div class="head"><span class="name">인칭대명사의 격</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>주격/목적격/소유격(their own)/소유대명사(theirs) 고르기</li></ul></li>
-          <li class="item" id="i-1-6"><span class="no cr">1.6</span><div class="body">
-            <div class="head"><span class="name">재귀대명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>by oneself, 강조 용법. 대명사 격 문제와 함께 출제</li></ul></li>
-          <li class="item" id="i-1-7"><span class="no cr">1.7</span><div class="body">
-            <div class="head"><span class="name">지시·부정대명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>those who, that of, another/others, anyone vs whoever</li></ul></li>
-          <li class="item" id="i-1-8"><span class="no cr">1.8</span><div class="body">
-            <div class="head"><span class="name">one ~ the other</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>another / others / the other 구별</li></ul></li>
-          <li class="item top" id="i-1-9"><span class="no cr">1.9</span><div class="body">
-            <div class="head"><span class="name">형용사 자리</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>명사 앞, be동사·become·remain 뒤의 보어 자리</li></ul></li>
-          <li class="item" id="i-1-10"><span class="no cr">1.10</span><div class="body">
-            <div class="head"><span class="name">수량 형용사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>many/much, a few/a little, a number of vs the number of</li></ul></li>
-          <li class="item" id="i-1-11"><span class="no cr">1.11</span><div class="body">
-            <div class="head"><span class="name">each, every, all</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>each/every + 단수명사, all + 복수명사</li></ul></li>
-          <li class="item" id="i-1-12"><span class="no cr">1.12</span><div class="body">
-            <div class="head"><span class="name">-thing + 형용사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>something new처럼 뒤에서 수식</li></ul></li>
-          <li class="item top" id="i-1-13"><span class="no cr">1.13</span><div class="body">
-            <div class="head"><span class="name">부사 자리</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>be/have와 p.p. 사이, 동사 앞뒤, 이미 완전한 문장의 앞뒤</li></ul></li>
-          <li class="item" id="i-1-14"><span class="no cr">1.14</span><div class="body">
-            <div class="head"><span class="name">혼동 부사 / -ly 형용사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>hard/hardly, late/lately, nearly + 숫자, have yet to. costly·timely·likely는 형용사</li></ul></li>
+          <li class="item top" id="i-1-1"><span class="no cr">1.1</span><span class="what"><span class="name">명사 자리</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-2"><span class="no cr">1.2</span><span class="what"><span class="name">사람명사 vs 사물·추상명사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-3"><span class="no cr">1.3</span><span class="what"><span class="name">가산/불가산 명사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-4"><span class="no cr">1.4</span><span class="what"><span class="name">복합명사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-5"><span class="no cr">1.5</span><span class="what"><span class="name">인칭대명사의 격</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-6"><span class="no cr">1.6</span><span class="what"><span class="name">재귀대명사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-7"><span class="no cr">1.7</span><span class="what"><span class="name">지시·부정대명사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-8"><span class="no cr">1.8</span><span class="what"><span class="name">one ~ the other</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item top" id="i-1-9"><span class="no cr">1.9</span><span class="what"><span class="name">형용사 자리</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-10"><span class="no cr">1.10</span><span class="what"><span class="name">수량 형용사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-11"><span class="no cr">1.11</span><span class="what"><span class="name">each, every, all</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-12"><span class="no cr">1.12</span><span class="what"><span class="name">-thing + 형용사</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item top" id="i-1-13"><span class="no cr">1.13</span><span class="what"><span class="name">부사 자리</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-1-14"><span class="no cr">1.14</span><span class="what"><span class="name">혼동 부사 / -ly 형용사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-2">
-        <div class="area-head"><span class="no cr">2단원</span><h3 class="cr">문장의 기본</h3><span class="tagline">동사와 의문문</span><span class="cnt">11개</span></div>
+        <div class="area-head"><span class="no cr">2단원</span><h3 class="cr">문장의 기본</h3><span class="tagline">동사와 의문문</span><span class="cnt">노트 0 / 11</span></div>
         <p class="area-desc">품사를 엮어 가장 단순한 문장을 만들고, 의문문으로 바꿔 봐요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-2-1"><span class="no cr">2.1</span><div class="body">
-            <div class="head"><span class="name">be동사 현재형</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>기초 개념. 직접 출제는 거의 없음</li></ul></li>
-          <li class="item" id="i-2-2"><span class="no cr">2.2</span><div class="body">
-            <div class="head"><span class="name">일반동사 현재형</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>3인칭 단수 -s (수일치)</li></ul></li>
-          <li class="item top" id="i-2-3"><span class="no cr">2.3</span><div class="body">
-            <div class="head"><span class="name">주어-동사 수일치</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>전치사구·관계절 같은 수식어를 걷어내고 진짜 주어 찾기</li></ul></li>
-          <li class="item" id="i-2-4"><span class="no cr">2.4</span><div class="body">
-            <div class="head"><span class="name">there is / are</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>뒤에 오는 명사에 수일치</li></ul></li>
-          <li class="item" id="i-2-5"><span class="no cr">2.5</span><div class="body">
-            <div class="head"><span class="name">비인칭 주어 it</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>날씨·시간·거리를 나타내는 it</li></ul></li>
-          <li class="item" id="i-2-6"><span class="no cr">2.6</span><div class="body">
-            <div class="head"><span class="name">명령문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Please + 동사원형 자리</li></ul></li>
-          <li class="item" id="i-2-7"><span class="no cr">2.7</span><div class="body">
-            <div class="head"><span class="name">명령문 + and / or</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>거의 출제되지 않음</li></ul></li>
-          <li class="item" id="i-2-8"><span class="no cr">2.8</span><div class="body">
-            <div class="head"><span class="name">의문문 (be동사/일반동사)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li><li title="듣기(Part 1·2)에서 주로 중요">LC</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Part 2 듣기의 기초</li></ul></li>
-          <li class="item" id="i-2-9"><span class="no cr">2.9</span><div class="body">
-            <div class="head"><span class="name">의문사 의문문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li><li title="듣기(Part 1·2)에서 주로 중요">LC</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Part 2에서 큰 비중</li></ul></li>
-          <li class="item" id="i-2-10"><span class="no cr">2.10</span><div class="body">
-            <div class="head"><span class="name">부가의문문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li><li title="듣기(Part 1·2)에서 주로 중요">LC</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Part 2에서 가끔 출제</li></ul></li>
-          <li class="item" id="i-2-11"><span class="no cr">2.11</span><div class="body">
-            <div class="head"><span class="name">선택 의문문 / 부정 의문문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li><li title="듣기(Part 1·2)에서 주로 중요">LC</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>A or B?, Didn&#x27;t you ~?, Isn&#x27;t it ~?</li></ul></li>
+          <li class="item" id="i-2-1"><span class="no cr">2.1</span><span class="what"><span class="name">be동사 현재형</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-2"><span class="no cr">2.2</span><span class="what"><span class="name">일반동사 현재형</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item top" id="i-2-3"><span class="no cr">2.3</span><span class="what"><span class="name">주어-동사 수일치</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-4"><span class="no cr">2.4</span><span class="what"><span class="name">there is / are</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-5"><span class="no cr">2.5</span><span class="what"><span class="name">비인칭 주어 it</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-6"><span class="no cr">2.6</span><span class="what"><span class="name">명령문</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-7"><span class="no cr">2.7</span><span class="what"><span class="name">명령문 + and / or</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-8"><span class="no cr">2.8</span><span class="what"><span class="name">의문문 (be동사/일반동사)</span><span class="lc" title="듣기(Part 1·2)에서 주로 중요">LC</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-9"><span class="no cr">2.9</span><span class="what"><span class="name">의문사 의문문</span><span class="lc" title="듣기(Part 1·2)에서 주로 중요">LC</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-10"><span class="no cr">2.10</span><span class="what"><span class="name">부가의문문</span><span class="lc" title="듣기(Part 1·2)에서 주로 중요">LC</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-2-11"><span class="no cr">2.11</span><span class="what"><span class="name">선택 의문문 / 부정 의문문</span><span class="lc" title="듣기(Part 1·2)에서 주로 중요">LC</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-3">
-        <div class="area-head"><span class="no cr">3단원</span><h3 class="cr">문장의 형식</h3><span class="tagline">동사가 문장의 모양을 정한다</span><span class="cnt">6개</span></div>
+        <div class="area-head"><span class="no cr">3단원</span><h3 class="cr">문장의 형식</h3><span class="tagline">동사가 문장의 모양을 정한다</span><span class="cnt">노트 0 / 6</span></div>
         <p class="area-desc">동사 뒤에 무엇이 오는지(목적어, 보어)에 따라 문장 구조가 달라져요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-3-1"><span class="no cr">3.1</span><div class="body">
-            <div class="head"><span class="name">자동사 vs 타동사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>respond to, comply with. 목적어가 있으면 능동, 없으면 수동으로 판단</li></ul></li>
-          <li class="item" id="i-3-2"><span class="no cr">3.2</span><div class="body">
-            <div class="head"><span class="name">혼동 동사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>rise/raise, lie/lay</li></ul></li>
-          <li class="item" id="i-3-3"><span class="no cr">3.3</span><div class="body">
-            <div class="head"><span class="name">감각동사 + 형용사 (2형식)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>토익에서는 remain/become/seem + 형용사 형태로 출제</li></ul></li>
-          <li class="item" id="i-3-4"><span class="no cr">3.4</span><div class="body">
-            <div class="head"><span class="name">수여동사 (4형식)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>수동태 be offered/given + 명사</li></ul></li>
-          <li class="item" id="i-3-5"><span class="no cr">3.5</span><div class="body">
-            <div class="head"><span class="name">5형식 동사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>consider/deem + O + 형용사</li></ul></li>
-          <li class="item" id="i-3-6"><span class="no cr">3.6</span><div class="body">
-            <div class="head"><span class="name">형용사를 목적격 보어로 취하는 동사 (make + O + 형용사 포함)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>keep/find/make + O + 형용사(부사는 안 됨), make ~ available</li></ul></li>
+          <li class="item" id="i-3-1"><span class="no cr">3.1</span><span class="what"><span class="name">자동사 vs 타동사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-3-2"><span class="no cr">3.2</span><span class="what"><span class="name">혼동 동사</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-3-3"><span class="no cr">3.3</span><span class="what"><span class="name">감각동사 + 형용사 (2형식)</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-3-4"><span class="no cr">3.4</span><span class="what"><span class="name">수여동사 (4형식)</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-3-5"><span class="no cr">3.5</span><span class="what"><span class="name">5형식 동사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-3-6"><span class="no cr">3.6</span><span class="what"><span class="name">형용사를 목적격 보어로 취하는 동사 (make + O + 형용사 포함)</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
     </section>
     <section class="panel" id="p-verb" role="tabpanel" aria-labelledby="t-verb" style="--accent:#f9cade;--tint:#fdeaf2">
       <div class="subject-head"><span class="big cr">4~6단원</span><h2 class="cr">동사</h2><span class="meta">3개 단원 · 주제 15개</span></div>
       <section class="area" id="u-4">
-        <div class="area-head"><span class="no cr">4단원</span><h3 class="cr">시제</h3><span class="tagline">언제 일어난 일인가</span><span class="cnt">7개</span></div>
+        <div class="area-head"><span class="no cr">4단원</span><h3 class="cr">시제</h3><span class="tagline">언제 일어난 일인가</span><span class="cnt">노트 0 / 7</span></div>
         <p class="area-desc">단순 시제에서 완료 시제 순서로 넓혀 가요. 토익에서는 last, since, by the time 같은 단서를 보고 시제를 골라요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-4-1"><span class="no cr">4.1</span><div class="body">
-            <div class="head"><span class="name">현재진행형</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>(LC) Part 1 사진 묘사의 기본 시제, is being p.p. 형태가 단골</li></ul></li>
-          <li class="item" id="i-4-2"><span class="no cr">4.2</span><div class="body">
-            <div class="head"><span class="name">과거시제</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>last, ago, yesterday가 단서</li></ul></li>
-          <li class="item" id="i-4-3"><span class="no cr">4.3</span><div class="body">
-            <div class="head"><span class="name">will / be going to</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>next, upcoming 같은 미래 단서로 시제 고르기</li></ul></li>
-          <li class="item" id="i-4-4"><span class="no cr">4.4</span><div class="body">
-            <div class="head"><span class="name">현재 완료</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>since, for the past ~, over the last ~, recently가 단서</li></ul></li>
-          <li class="item" id="i-4-5"><span class="no cr">4.5</span><div class="body">
-            <div class="head"><span class="name">현재 완료 진행형</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>시제 보기에 가끔 섞여 출제</li></ul></li>
-          <li class="item" id="i-4-6"><span class="no cr">4.6</span><div class="body">
-            <div class="head"><span class="name">과거 완료</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>by the time / before + 과거 → had p.p.</li></ul></li>
-          <li class="item" id="i-4-7"><span class="no cr">4.7</span><div class="body">
-            <div class="head"><span class="name">미래완료</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>by the time + 현재시제, by next year → will have p.p.</li></ul></li>
+          <li class="item" id="i-4-1"><span class="no cr">4.1</span><span class="what"><span class="name">현재진행형</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-4-2"><span class="no cr">4.2</span><span class="what"><span class="name">과거시제</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-4-3"><span class="no cr">4.3</span><span class="what"><span class="name">will / be going to</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-4-4"><span class="no cr">4.4</span><span class="what"><span class="name">현재 완료</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-4-5"><span class="no cr">4.5</span><span class="what"><span class="name">현재 완료 진행형</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-4-6"><span class="no cr">4.6</span><span class="what"><span class="name">과거 완료</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-4-7"><span class="no cr">4.7</span><span class="what"><span class="name">미래완료</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-5">
-        <div class="area-head"><span class="no cr">5단원</span><h3 class="cr">조동사</h3><span class="tagline">동사에 의미를 더한다</span><span class="cnt">6개</span></div>
+        <div class="area-head"><span class="no cr">5단원</span><h3 class="cr">조동사</h3><span class="tagline">동사에 의미를 더한다</span><span class="cnt">노트 0 / 6</span></div>
         <p class="area-desc">조동사 뒤에는 항상 동사원형이 와요. 토익에서는 should의 도치 용법이 특히 자주 나와요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-5-1"><span class="no cr">5.1</span><div class="body">
-            <div class="head"><span class="name">조동사 can</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>조동사 뒤에는 동사원형</li></ul></li>
-          <li class="item" id="i-5-2"><span class="no cr">5.2</span><div class="body">
-            <div class="head"><span class="name">have to, need to</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>의무·필요 표현</li></ul></li>
-          <li class="item" id="i-5-3"><span class="no cr">5.3</span><div class="body">
-            <div class="head"><span class="name">조동사 should</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Should you have any questions(가정법 도치), recommend that S + 동사원형</li></ul></li>
-          <li class="item" id="i-5-4"><span class="no cr">5.4</span><div class="body">
-            <div class="head"><span class="name">used to</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>used to V / be used to -ing 구별</li></ul></li>
-          <li class="item" id="i-5-5"><span class="no cr">5.5</span><div class="body">
-            <div class="head"><span class="name">제안·요청 의문문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li><li title="듣기(Part 1·2)에서 주로 중요">LC</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Could you ~?, Why don&#x27;t you ~?, Would you mind ~?</li></ul></li>
-          <li class="item" id="i-5-6"><span class="no cr">5.6</span><div class="body">
-            <div class="head"><span class="name">조동사 + have p.p.</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>드물게 출제</li></ul></li>
+          <li class="item" id="i-5-1"><span class="no cr">5.1</span><span class="what"><span class="name">조동사 can</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-5-2"><span class="no cr">5.2</span><span class="what"><span class="name">have to, need to</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-5-3"><span class="no cr">5.3</span><span class="what"><span class="name">조동사 should</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-5-4"><span class="no cr">5.4</span><span class="what"><span class="name">used to</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-5-5"><span class="no cr">5.5</span><span class="what"><span class="name">제안·요청 의문문</span><span class="lc" title="듣기(Part 1·2)에서 주로 중요">LC</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-5-6"><span class="no cr">5.6</span><span class="what"><span class="name">조동사 + have p.p.</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-6">
-        <div class="area-head"><span class="no cr">6단원</span><h3 class="cr">수동태</h3><span class="tagline">주어가 동작을 당할 때</span><span class="cnt">2개</span></div>
+        <div class="area-head"><span class="no cr">6단원</span><h3 class="cr">수동태</h3><span class="tagline">주어가 동작을 당할 때</span><span class="cnt">노트 0 / 2</span></div>
         <p class="area-desc">시제와 조동사를 배운 뒤라 형태 변화를 이해하기 쉬워요. 능동/수동 구별은 토익에서 가장 많이 나오는 유형 중 하나예요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item top" id="i-6-1"><span class="no cr">6.1</span><div class="body">
-            <div class="head"><span class="name">수동태</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>빈칸 뒤에 목적어가 없으면 수동태(be p.p.)</li></ul></li>
-          <li class="item" id="i-6-2"><span class="no cr">6.2</span><div class="body">
-            <div class="head"><span class="name">조동사가 있는 수동태</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>must be submitted, will be held 등 거의 매회 출제</li></ul></li>
+          <li class="item top" id="i-6-1"><span class="no cr">6.1</span><span class="what"><span class="name">수동태</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-6-2"><span class="no cr">6.2</span><span class="what"><span class="name">조동사가 있는 수동태</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
     </section>
     <section class="panel" id="p-verbal" role="tabpanel" aria-labelledby="t-verbal" style="--accent:#fbe6a2;--tint:#fdf5d9">
       <div class="subject-head"><span class="big cr">7~10단원</span><h2 class="cr">준동사</h2><span class="meta">4개 단원 · 주제 17개</span></div>
       <section class="area" id="u-7">
-        <div class="area-head"><span class="no cr">7단원</span><h3 class="cr">to부정사</h3><span class="tagline">동사를 다른 품사처럼 쓰기 ①</span><span class="cnt">7개</span></div>
+        <div class="area-head"><span class="no cr">7단원</span><h3 class="cr">to부정사</h3><span class="tagline">동사를 다른 품사처럼 쓰기 ①</span><span class="cnt">노트 0 / 7</span></div>
         <p class="area-desc">to + 동사원형이 명사·형용사·부사 역할을 하는 구조를 익혀요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-7-1"><span class="no cr">7.1</span><div class="body">
-            <div class="head"><span class="name">to부정사 명사적·형용사적·부사적 용법</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>in order to, plan to, the ability to, an effort to</li></ul></li>
-          <li class="item" id="i-7-2"><span class="no cr">7.2</span><div class="body">
-            <div class="head"><span class="name">to부정사의 의미상 주어</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>for + 목적격 + to V</li></ul></li>
-          <li class="item" id="i-7-3"><span class="no cr">7.3</span><div class="body">
-            <div class="head"><span class="name">의문사 + to부정사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>how to, whether to</li></ul></li>
-          <li class="item" id="i-7-4"><span class="no cr">7.4</span><div class="body">
-            <div class="head"><span class="name">too ~ to</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>너무 ~해서 ~할 수 없다</li></ul></li>
-          <li class="item" id="i-7-5"><span class="no cr">7.5</span><div class="body">
-            <div class="head"><span class="name">형용사/부사 + enough + to부정사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>드물게 출제</li></ul></li>
-          <li class="item" id="i-7-6"><span class="no cr">7.6</span><div class="body">
-            <div class="head"><span class="name">be + 형용사/p.p. + to부정사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>be scheduled/expected/likely/eager/able to V</li></ul></li>
-          <li class="item" id="i-7-7"><span class="no cr">7.7</span><div class="body">
-            <div class="head"><span class="name">가주어 it / 진주어 (to부정사·that절)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>It is important/necessary to ~</li></ul></li>
+          <li class="item" id="i-7-1"><span class="no cr">7.1</span><span class="what"><span class="name">to부정사 명사적·형용사적·부사적 용법</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-7-2"><span class="no cr">7.2</span><span class="what"><span class="name">to부정사의 의미상 주어</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-7-3"><span class="no cr">7.3</span><span class="what"><span class="name">의문사 + to부정사</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-7-4"><span class="no cr">7.4</span><span class="what"><span class="name">too ~ to</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-7-5"><span class="no cr">7.5</span><span class="what"><span class="name">형용사/부사 + enough + to부정사</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-7-6"><span class="no cr">7.6</span><span class="what"><span class="name">be + 형용사/p.p. + to부정사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-7-7"><span class="no cr">7.7</span><span class="what"><span class="name">가주어 it / 진주어 (to부정사·that절)</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-8">
-        <div class="area-head"><span class="no cr">8단원</span><h3 class="cr">동명사</h3><span class="tagline">동사를 다른 품사처럼 쓰기 ②</span><span class="cnt">4개</span></div>
+        <div class="area-head"><span class="no cr">8단원</span><h3 class="cr">동명사</h3><span class="tagline">동사를 다른 품사처럼 쓰기 ②</span><span class="cnt">노트 0 / 4</span></div>
         <p class="area-desc">동사원형 + -ing가 명사 역할을 하는 구조예요. to부정사와 비교하며 공부해요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-8-1"><span class="no cr">8.1</span><div class="body">
-            <div class="head"><span class="name">동명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>전치사 뒤 -ing(by -ing), 동명사 vs 명사</li></ul></li>
-          <li class="item" id="i-8-2"><span class="no cr">8.2</span><div class="body">
-            <div class="head"><span class="name">동명사 vs to부정사를 목적어로 취하는 동사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>consider/avoid/suggest + -ing, plan/decide/aim + to V</li></ul></li>
-          <li class="item" id="i-8-3"><span class="no cr">8.3</span><div class="body">
-            <div class="head"><span class="name">remember / forget / stop + to부정사/동명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>이 세 동사의 구별 문제는 드묾</li></ul></li>
-          <li class="item" id="i-8-4"><span class="no cr">8.4</span><div class="body">
-            <div class="head"><span class="name">전치사 to + -ing</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>look forward to, be committed/dedicated to, contribute to + -ing</li></ul></li>
+          <li class="item" id="i-8-1"><span class="no cr">8.1</span><span class="what"><span class="name">동명사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-8-2"><span class="no cr">8.2</span><span class="what"><span class="name">동명사 vs to부정사를 목적어로 취하는 동사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-8-3"><span class="no cr">8.3</span><span class="what"><span class="name">remember / forget / stop + to부정사/동명사</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-8-4"><span class="no cr">8.4</span><span class="what"><span class="name">전치사 to + -ing</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-9">
-        <div class="area-head"><span class="no cr">9단원</span><h3 class="cr">5형식 심화</h3><span class="tagline">목적격 보어 자리에 준동사가 올 때</span><span class="cnt">3개</span></div>
+        <div class="area-head"><span class="no cr">9단원</span><h3 class="cr">5형식 심화</h3><span class="tagline">목적격 보어 자리에 준동사가 올 때</span><span class="cnt">노트 0 / 3</span></div>
         <p class="area-desc">3단원의 5형식에 to부정사와 동사원형을 더해요. 수동형 be required to가 특히 자주 나와요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item top" id="i-9-1"><span class="no cr">9.1</span><div class="body">
-            <div class="head"><span class="name">to부정사를 목적격 보어로 취하는 동사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>ask/allow/encourage/require + O + to V, 수동형 be required to</li></ul></li>
-          <li class="item" id="i-9-2"><span class="no cr">9.2</span><div class="body">
-            <div class="head"><span class="name">사역동사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>let/make/have + O + 동사원형, have + O + p.p., help + O + (to) V</li></ul></li>
-          <li class="item" id="i-9-3"><span class="no cr">9.3</span><div class="body">
-            <div class="head"><span class="name">지각동사 (+ O + -ing/동사원형)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>see/hear + O + -ing/동사원형. 드물게 출제</li></ul></li>
+          <li class="item top" id="i-9-1"><span class="no cr">9.1</span><span class="what"><span class="name">to부정사를 목적격 보어로 취하는 동사</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-9-2"><span class="no cr">9.2</span><span class="what"><span class="name">사역동사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-9-3"><span class="no cr">9.3</span><span class="what"><span class="name">지각동사 (+ O + -ing/동사원형)</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-10">
-        <div class="area-head"><span class="no cr">10단원</span><h3 class="cr">분사</h3><span class="tagline">동사를 형용사처럼 쓰기</span><span class="cnt">3개</span></div>
+        <div class="area-head"><span class="no cr">10단원</span><h3 class="cr">분사</h3><span class="tagline">동사를 형용사처럼 쓰기</span><span class="cnt">노트 0 / 3</span></div>
         <p class="area-desc">-ing(능동·진행)와 p.p.(수동·완료) 중 무엇을 고를지가 핵심이에요. 단원 끝에서 준동사(to부정사·동명사·분사)를 한 번에 정리해요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item top" id="i-10-1"><span class="no cr">10.1</span><div class="body">
-            <div class="head"><span class="name">명사를 수식하는 분사 (-ing / p.p.)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>attached file, revised schedule, experienced staff</li></ul></li>
-          <li class="item" id="i-10-2"><span class="no cr">10.2</span><div class="body">
-            <div class="head"><span class="name">분사구문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>when/before + -ing, once approved, unless otherwise noted</li></ul></li>
-          <li class="item" id="i-10-3"><span class="no cr">10.3</span><div class="body">
-            <div class="head"><span class="name">동사 자리 vs 준동사 자리</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>문장에 동사가 없으면 동사, 있으면 준동사. 동사 개수 = 접속사 개수 + 1</li></ul></li>
+          <li class="item top" id="i-10-1"><span class="no cr">10.1</span><span class="what"><span class="name">명사를 수식하는 분사 (-ing / p.p.)</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-10-2"><span class="no cr">10.2</span><span class="what"><span class="name">분사구문</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-10-3"><span class="no cr">10.3</span><span class="what"><span class="name">동사 자리 vs 준동사 자리</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
     </section>
     <section class="panel" id="p-link" role="tabpanel" aria-labelledby="t-link" style="--accent:#d6c4f5;--tint:#f0e9fc">
       <div class="subject-head"><span class="big cr">11~14단원</span><h2 class="cr">비교·전치사·접속사·관계사</h2><span class="meta">4개 단원 · 주제 34개</span></div>
       <section class="area" id="u-11">
-        <div class="area-head"><span class="no cr">11단원</span><h3 class="cr">비교</h3><span class="cnt">6개</span></div>
+        <div class="area-head"><span class="no cr">11단원</span><h3 class="cr">비교</h3><span class="cnt">노트 0 / 6</span></div>
         <p class="area-desc">원급 → 비교급 → 최상급 순서로 배우고, 토익에 자주 나오는 강조 표현과 관용 표현으로 마무리해요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-11-1"><span class="no cr">11.1</span><div class="body">
-            <div class="head"><span class="name">원급 비교 as ~ as</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>as ___ as 사이에 형용사가 올지 부사가 올지 고르기</li></ul></li>
-          <li class="item" id="i-11-2"><span class="no cr">11.2</span><div class="body">
-            <div class="head"><span class="name">비교급</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>than이 단서</li></ul></li>
-          <li class="item" id="i-11-3"><span class="no cr">11.3</span><div class="body">
-            <div class="head"><span class="name">최상급</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>the most, one of the + 최상급 + 복수명사, ever</li></ul></li>
-          <li class="item" id="i-11-4"><span class="no cr">11.4</span><div class="body">
-            <div class="head"><span class="name">비교급 강조</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>much/even/far/still + 비교급 (very는 안 됨)</li></ul></li>
-          <li class="item" id="i-11-5"><span class="no cr">11.5</span><div class="body">
-            <div class="head"><span class="name">the 비교급, the 비교급</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>~할수록 더 ~하다</li></ul></li>
-          <li class="item" id="i-11-6"><span class="no cr">11.6</span><div class="body">
-            <div class="head"><span class="name">비교 관용 표현</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>no later than, rather than, no longer, by far + 최상급</li></ul></li>
+          <li class="item" id="i-11-1"><span class="no cr">11.1</span><span class="what"><span class="name">원급 비교 as ~ as</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-11-2"><span class="no cr">11.2</span><span class="what"><span class="name">비교급</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-11-3"><span class="no cr">11.3</span><span class="what"><span class="name">최상급</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-11-4"><span class="no cr">11.4</span><span class="what"><span class="name">비교급 강조</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-11-5"><span class="no cr">11.5</span><span class="what"><span class="name">the 비교급, the 비교급</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-11-6"><span class="no cr">11.6</span><span class="what"><span class="name">비교 관용 표현</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-12">
-        <div class="area-head"><span class="no cr">12단원</span><h3 class="cr">전치사</h3><span class="cnt">3개</span></div>
+        <div class="area-head"><span class="no cr">12단원</span><h3 class="cr">전치사</h3><span class="cnt">노트 0 / 3</span></div>
         <p class="area-desc">접속사를 배우기 전에 익혀 두면, 13단원에서 둘을 비교하기 쉬워요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-12-1"><span class="no cr">12.1</span><div class="body">
-            <div class="head"><span class="name">시간·기간 전치사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>by(완료) vs until(계속), for(숫자 기간) vs during(행사·기간명), within(~이내)</li></ul></li>
-          <li class="item" id="i-12-2"><span class="no cr">12.2</span><div class="body">
-            <div class="head"><span class="name">기타 빈출 전치사·구전치사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>despite, due to, regarding, throughout, among, except, according to, on behalf of</li></ul></li>
-          <li class="item" id="i-12-3"><span class="no cr">12.3</span><div class="body">
-            <div class="head"><span class="name">형용사·동사 + 전치사 짝</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>responsible for, familiar with, comply with, be based on</li></ul></li>
+          <li class="item" id="i-12-1"><span class="no cr">12.1</span><span class="what"><span class="name">시간·기간 전치사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-12-2"><span class="no cr">12.2</span><span class="what"><span class="name">기타 빈출 전치사·구전치사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-12-3"><span class="no cr">12.3</span><span class="what"><span class="name">형용사·동사 + 전치사 짝</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-13">
-        <div class="area-head"><span class="no cr">13단원</span><h3 class="cr">접속사</h3><span class="tagline">문장과 문장을 잇기</span><span class="cnt">17개</span></div>
+        <div class="area-head"><span class="no cr">13단원</span><h3 class="cr">접속사</h3><span class="tagline">문장과 문장을 잇기</span><span class="cnt">노트 0 / 17</span></div>
         <p class="area-desc">등위 → 부사절 → 명사절 순서로 배우고, 마지막에 전치사·접속부사와 비교해서 정리해요. ★5 항목이 3개 모여 있는 단원이에요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-13-1"><span class="no cr">13.1</span><div class="body">
-            <div class="head"><span class="name">등위접속사 + 병렬 구조</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>and/but/or 앞뒤는 같은 형태로</li></ul></li>
-          <li class="item" id="i-13-2"><span class="no cr">13.2</span><div class="body">
-            <div class="head"><span class="name">not only A but also B (상관접속사)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>both/and, either/or, neither/nor 짝 맞추기</li></ul></li>
-          <li class="item" id="i-13-3"><span class="no cr">13.3</span><div class="body">
-            <div class="head"><span class="name">접속사 when</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>시간·조건 부사절에서는 미래 대신 현재시제</li></ul></li>
-          <li class="item" id="i-13-4"><span class="no cr">13.4</span><div class="body">
-            <div class="head"><span class="name">접속사 before / after</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>접속사와 전치사 둘 다 되고, 뒤에 -ing도 가능</li></ul></li>
-          <li class="item" id="i-13-5"><span class="no cr">13.5</span><div class="body">
-            <div class="head"><span class="name">접속사 because</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>because(접속사) vs because of(전치사)</li></ul></li>
-          <li class="item" id="i-13-6"><span class="no cr">13.6</span><div class="body">
-            <div class="head"><span class="name">접속사 since</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>~이래로(현재완료와 함께) / ~때문에</li></ul></li>
-          <li class="item" id="i-13-7"><span class="no cr">13.7</span><div class="body">
-            <div class="head"><span class="name">접속사 as</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>as requested, as mentioned</li></ul></li>
-          <li class="item" id="i-13-8"><span class="no cr">13.8</span><div class="body">
-            <div class="head"><span class="name">조건 접속사 if</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>if, unless, provided that, as long as 구별</li></ul></li>
-          <li class="item top" id="i-13-9"><span class="no cr">13.9</span><div class="body">
-            <div class="head"><span class="name">양보/대조 접속사 (though, while)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>although(접속사) vs despite(전치사)</li></ul></li>
-          <li class="item" id="i-13-10"><span class="no cr">13.10</span><div class="body">
-            <div class="head"><span class="name">그 밖의 부사절 접속사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>once, as soon as, until, now that, whereas, even if, in case</li></ul></li>
-          <li class="item" id="i-13-11"><span class="no cr">13.11</span><div class="body">
-            <div class="head"><span class="name">so that</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>so that S can ~ (목적)</li></ul></li>
-          <li class="item" id="i-13-12"><span class="no cr">13.12</span><div class="body">
-            <div class="head"><span class="name">so ~ that</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>so + 형용사/부사 + that, such + 명사 + that</li></ul></li>
-          <li class="item" id="i-13-13"><span class="no cr">13.13</span><div class="body">
-            <div class="head"><span class="name">접속사 that (명사절)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>ensure/confirm/announce that</li></ul></li>
-          <li class="item" id="i-13-14"><span class="no cr">13.14</span><div class="body">
-            <div class="head"><span class="name">if / whether</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>whether or not, whether to (이 둘에는 if를 못 씀)</li></ul></li>
-          <li class="item" id="i-13-15"><span class="no cr">13.15</span><div class="body">
-            <div class="head"><span class="name">간접의문문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>명사절 자리의 how/what/whether, (LC) Do you know where ~?</li></ul></li>
-          <li class="item top" id="i-13-16"><span class="no cr">13.16</span><div class="body">
-            <div class="head"><span class="name">전치사 vs 접속사 vs 접속부사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>뒤에 명사(구)면 전치사, 주어+동사면 접속사, 문장과 문장 사이면 접속부사</li></ul></li>
-          <li class="item top" id="i-13-17"><span class="no cr">13.17</span><div class="body">
-            <div class="head"><span class="name">접속부사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star hot" title="중요도 5 / 5">★★★★★</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>however, therefore, moreover, otherwise, nevertheless. Part 6의 핵심</li></ul></li>
+          <li class="item" id="i-13-1"><span class="no cr">13.1</span><span class="what"><span class="name">등위접속사 + 병렬 구조</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-2"><span class="no cr">13.2</span><span class="what"><span class="name">not only A but also B (상관접속사)</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-3"><span class="no cr">13.3</span><span class="what"><span class="name">접속사 when</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-4"><span class="no cr">13.4</span><span class="what"><span class="name">접속사 before / after</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-5"><span class="no cr">13.5</span><span class="what"><span class="name">접속사 because</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-6"><span class="no cr">13.6</span><span class="what"><span class="name">접속사 since</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-7"><span class="no cr">13.7</span><span class="what"><span class="name">접속사 as</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-8"><span class="no cr">13.8</span><span class="what"><span class="name">조건 접속사 if</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item top" id="i-13-9"><span class="no cr">13.9</span><span class="what"><span class="name">양보/대조 접속사 (though, while)</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-10"><span class="no cr">13.10</span><span class="what"><span class="name">그 밖의 부사절 접속사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-11"><span class="no cr">13.11</span><span class="what"><span class="name">so that</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-12"><span class="no cr">13.12</span><span class="what"><span class="name">so ~ that</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-13"><span class="no cr">13.13</span><span class="what"><span class="name">접속사 that (명사절)</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-14"><span class="no cr">13.14</span><span class="what"><span class="name">if / whether</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-13-15"><span class="no cr">13.15</span><span class="what"><span class="name">간접의문문</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item top" id="i-13-16"><span class="no cr">13.16</span><span class="what"><span class="name">전치사 vs 접속사 vs 접속부사</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item top" id="i-13-17"><span class="no cr">13.17</span><span class="what"><span class="name">접속부사</span></span><span class="stars" role="img" aria-label="중요도 5 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-14">
-        <div class="area-head"><span class="no cr">14단원</span><h3 class="cr">관계사</h3><span class="tagline">절로 명사를 꾸미기</span><span class="cnt">8개</span></div>
+        <div class="area-head"><span class="no cr">14단원</span><h3 class="cr">관계사</h3><span class="tagline">절로 명사를 꾸미기</span><span class="cnt">노트 0 / 8</span></div>
         <p class="area-desc">관계대명사 뒤에는 불완전한 문장, 관계부사 뒤에는 완전한 문장이 와요. 이 구별이 단원 전체의 기준이에요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-14-1"><span class="no cr">14.1</span><div class="body">
-            <div class="head"><span class="name">주격 관계대명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>who와 which 중 고르기 + 뒤 동사의 수일치</li></ul></li>
-          <li class="item" id="i-14-2"><span class="no cr">14.2</span><div class="body">
-            <div class="head"><span class="name">목적격 관계대명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>생략 가능</li></ul></li>
-          <li class="item" id="i-14-3"><span class="no cr">14.3</span><div class="body">
-            <div class="head"><span class="name">소유격 관계대명사 whose</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>빈칸 뒤에 관사 없는 명사가 오면 whose</li></ul></li>
-          <li class="item" id="i-14-4"><span class="no cr">14.4</span><div class="body">
-            <div class="head"><span class="name">관계대명사 what</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>what vs that (선행사가 있는지로 판단)</li></ul></li>
-          <li class="item" id="i-14-5"><span class="no cr">14.5</span><div class="body">
-            <div class="head"><span class="name">관계대명사의 계속적 용법</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>, which / , most of whom</li></ul></li>
-          <li class="item" id="i-14-6"><span class="no cr">14.6</span><div class="body">
-            <div class="head"><span class="name">관계부사 (when, where, why, how)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>where/when vs which (뒤 문장이 완전한지로 판단)</li></ul></li>
-          <li class="item" id="i-14-7"><span class="no cr">14.7</span><div class="body">
-            <div class="head"><span class="name">전치사 + 관계대명사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 2 / 5">★★☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>in which, by which (뒤에 완전한 문장)</li></ul></li>
-          <li class="item" id="i-14-8"><span class="no cr">14.8</span><div class="body">
-            <div class="head"><span class="name">복합관계사</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>whoever, whatever, whichever, however + 형용사/부사 + S + V</li></ul></li>
+          <li class="item" id="i-14-1"><span class="no cr">14.1</span><span class="what"><span class="name">주격 관계대명사</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-2"><span class="no cr">14.2</span><span class="what"><span class="name">목적격 관계대명사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-3"><span class="no cr">14.3</span><span class="what"><span class="name">소유격 관계대명사 whose</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-4"><span class="no cr">14.4</span><span class="what"><span class="name">관계대명사 what</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-5"><span class="no cr">14.5</span><span class="what"><span class="name">관계대명사의 계속적 용법</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-6"><span class="no cr">14.6</span><span class="what"><span class="name">관계부사 (when, where, why, how)</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-7"><span class="no cr">14.7</span><span class="what"><span class="name">전치사 + 관계대명사</span></span><span class="stars" role="img" aria-label="중요도 2 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-14-8"><span class="no cr">14.8</span><span class="what"><span class="name">복합관계사</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
     </section>
     <section class="panel" id="p-special" role="tabpanel" aria-labelledby="t-special" style="--accent:#c5e8c0;--tint:#e7f5e4">
       <div class="subject-head"><span class="big cr">15~16단원</span><h2 class="cr">가정법·특수 구문</h2><span class="meta">2개 단원 · 주제 6개</span></div>
       <section class="area" id="u-15">
-        <div class="area-head"><span class="no cr">15단원</span><h3 class="cr">가정법</h3><span class="cnt">4개</span></div>
+        <div class="area-head"><span class="no cr">15단원</span><h3 class="cr">가정법</h3><span class="cnt">노트 0 / 4</span></div>
         <p class="area-desc">토익에서는 가정법 과거보다 도치 형태(Should you ~)와 요구·제안 동사 뒤의 동사원형이 더 자주 나와요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-15-1"><span class="no cr">15.1</span><div class="body">
-            <div class="head"><span class="name">가정법 과거</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>If S + 과거동사, S + would + 동사원형</li></ul></li>
-          <li class="item" id="i-15-2"><span class="no cr">15.2</span><div class="body">
-            <div class="head"><span class="name">가정법 과거완료</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>If S had p.p., S would have p.p.</li></ul></li>
-          <li class="item" id="i-15-3"><span class="no cr">15.3</span><div class="body">
-            <div class="head"><span class="name">가정법 도치 (if 생략)</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Should you have any questions ~, Had I known ~</li></ul></li>
-          <li class="item" id="i-15-4"><span class="no cr">15.4</span><div class="body">
-            <div class="head"><span class="name">요구·제안 동사 + that + 동사원형</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 4 / 5">★★★★☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>recommend/request/require that S + 동사원형, It is essential that ~</li></ul></li>
+          <li class="item" id="i-15-1"><span class="no cr">15.1</span><span class="what"><span class="name">가정법 과거</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-15-2"><span class="no cr">15.2</span><span class="what"><span class="name">가정법 과거완료</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-15-3"><span class="no cr">15.3</span><span class="what"><span class="name">가정법 도치 (if 생략)</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-15-4"><span class="no cr">15.4</span><span class="what"><span class="name">요구·제안 동사 + that + 동사원형</span></span><span class="stars" role="img" aria-label="중요도 4 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
       <section class="area" id="u-16">
-        <div class="area-head"><span class="no cr">16단원</span><h3 class="cr">특수 구문</h3><span class="cnt">2개</span></div>
+        <div class="area-head"><span class="no cr">16단원</span><h3 class="cr">특수 구문</h3><span class="cnt">노트 0 / 2</span></div>
         <p class="area-desc">어순이 바뀌는 구문으로 마무리해요.</p>
-        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>
         <ol class="rows">
-          <li class="item" id="i-16-1"><span class="no cr">16.1</span><div class="body">
-            <div class="head"><span class="name">it is ~ that 강조구문</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 1 / 5">★☆☆☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>드물게 출제</li></ul></li>
-          <li class="item" id="i-16-2"><span class="no cr">16.2</span><div class="body">
-            <div class="head"><span class="name">도치</span><span class="soon">준비 중</span></div>
-            <ul class="tags" aria-label="중요도"><li class="star" title="중요도 3 / 5">★★★☆☆</li></ul>
-          </div>
-          <ul class="det" aria-label="토익 포인트"><li>Attached/Enclosed is ~, Only after ~, 가정법 도치</li></ul></li>
+          <li class="item" id="i-16-1"><span class="no cr">16.1</span><span class="what"><span class="name">it is ~ that 강조구문</span></span><span class="stars" role="img" aria-label="중요도 1 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
+          <li class="item" id="i-16-2"><span class="no cr">16.2</span><span class="what"><span class="name">도치</span></span><span class="stars" role="img" aria-label="중요도 3 / 5"><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="on"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg><svg viewBox="0 0 16 16" class="off"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg></span></li>
         </ol>
       </section>
     </section>

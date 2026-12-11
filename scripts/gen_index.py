@@ -66,7 +66,7 @@ CSS = """
   .subject-head .big{font-size:28px;line-height:1}
   .subject-head h2{margin:0;font-size:26px;line-height:1.2}
   .subject-head .meta{margin-left:auto;font-size:15px}
-  /* 단원 상자 + 표 (시안 D): 번호 | 주제 | 토익 포인트 */
+  /* 단원 상자 + 두 단 목록 (시안 B): 번호 · 주제 · 별. 창이 넓으면 주제가 두 단으로 흐른다 */
   .area{margin-top:24px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:5px 5px 0 var(--sh);overflow:hidden}
   .area-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;border-bottom:3px solid var(--ink);background:var(--tint)}
   .area-head .no{font-size:18px}
@@ -75,39 +75,33 @@ CSS = """
   .area-head .cnt{margin-left:auto;padding:4px 8px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:13px;line-height:1;white-space:nowrap}
   .area-head .tagline{font-size:14px;color:var(--muted);text-wrap:pretty}
   .area-desc{margin:0;padding:12px 16px;border-bottom:2px dashed var(--guide);font-size:15px;text-wrap:pretty}
-  .cols,.item{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr)}
-  .cols{padding:8px 16px;border-bottom:2px solid var(--ink);background:var(--soft);font-size:14px;color:var(--muted)}
-  .rows{list-style:none;margin:0;padding:0}
-  .item{align-items:start;padding:14px 16px;scroll-margin-top:16px}
+  .window{container-type:inline-size}
+  .rows{list-style:none;margin:0;padding:6px 0}
+  .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:44px;padding:6px 16px;break-inside:avoid;scroll-margin-top:16px}
   .item:target{background:var(--tint)}
-  .item > .no{padding-top:2px;font-size:15px;color:var(--muted)}
-  .item .body{min-width:0;display:flex;flex-direction:column;gap:8px;padding-right:20px}
-  .item .head{display:flex;align-items:flex-start;gap:12px}
-  .item .name{flex:0 1 auto;min-width:0;font-family:'Maplestory',sans-serif;font-size:16px;font-weight:700;line-height:1.55;text-wrap:pretty;text-decoration:none}
+  .item > .no{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .item .what{min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .item .name{font-family:'Maplestory',sans-serif;font-size:16px;font-weight:700;line-height:1.5;text-wrap:pretty;text-decoration:none}
   .item a.name{text-decoration:underline;text-decoration-color:var(--guide);text-decoration-thickness:2px;text-underline-offset:4px}
-  .soon{flex:none;margin-left:auto;margin-top:2px;padding:4px 8px;border:2px dashed #8b7cb8;border-radius:6px;font-size:12px;line-height:1;color:var(--muted);white-space:nowrap}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-  .tags li{padding:4px 8px;border:2px solid var(--accent);border-radius:6px;background:var(--tint);font-size:13px;line-height:1.3}
-  /* 중요도 별: ★5 는 묶음 색으로 채우고 이름에 형광펜 */
-  .tags li.star{letter-spacing:1px}
-  .tags li.hot{background:var(--accent);border-color:var(--ink)}
+  .lc{padding:2px 6px;border:2px solid var(--accent);border-radius:6px;background:var(--tint);font-size:12px;line-height:1.3}
+  /* 중요도 별 다섯 개(채운 별 = 점수). ★5 주제는 이름에 묶음 색 형광펜 */
+  .stars{display:inline-flex;gap:2px;flex:none}
+  .stars svg{width:15px;height:15px;stroke-linejoin:round}
+  .stars .on{fill:var(--ink);stroke:var(--ink);stroke-width:1}
+  .stars .off{fill:none;stroke:#8b7cb8;stroke-width:1.3}
   .item.top .name{background:linear-gradient(transparent 62%,var(--accent) 62%)}
   .notice.tip{margin:24px 0 0}
-  .det{min-width:0;margin:0;padding:0 0 0 16px;list-style:none;border-left:2px dashed var(--guide);display:flex;flex-direction:column;gap:4px}
-  .det li{font-size:15px;line-height:1.6;text-wrap:pretty}
-  .det .none{font-size:15px;color:#8b7cb8}
+  @container (min-width:720px){
+    .rows{columns:2;column-gap:0;column-rule:2px dashed var(--guide)}
+  }
   /* 마우스가 있는 기기에서만 — 휴대폰에서 누른 뒤 색이 남지 않게 */
   @media (hover:hover){
     .tab[aria-selected="false"]:hover{background:var(--soft)}
     .item a.name:hover,.area-head h3 a:hover{text-decoration-color:var(--ink)}
   }
   @media (max-width:640px){
-    .cols{display:none}
-    .item{grid-template-columns:44px minmax(0,1fr);row-gap:8px;padding:12px}
+    .item{grid-template-columns:40px minmax(0,1fr) auto;padding:6px 12px}
     .item > .no{font-size:13px}
-    .item .body{padding-right:0}
-    .det{grid-column:2;padding:8px 0 0 12px;border-left:0;border-top:2px dashed var(--guide)}
-    .det.empty{display:none}
   }
   @media (max-width:520px){
     body{padding:12px 12px 32px}
@@ -178,7 +172,8 @@ for si, s in enumerate(DATA):
 w('    </div>\n  </div>\n')
 
 w('  <main>\n')
-w(f'    <p class="notice">{n_areas}단원 · 주제 {n_items}개를 앞 단원을 알아야 다음 단원이 이해되는 순서로 놓았어요. 별은 토익 Part 5·6 출제 경향으로 붙인 중요도(공식 통계가 아니라 참고용), ‘LC’는 듣기 Part 1·2에서 주로 중요한 주제예요. 정리한 노트가 있는 단원·주제는 이름을 누르면 노트로 가고(한 단원이 한 페이지), 아직 없는 것은 ‘준비 중’이에요.</p>\n')
+w(f'    <p class="notice">{n_areas}단원 · 주제 {n_items}개를 앞 단원을 알아야 다음 단원이 이해되는 순서로 놓았어요. 별은 토익 Part 5·6 출제 경향으로 붙인 중요도(공식 통계가 아니라 참고용), ‘LC’는 듣기 Part 1·2에서 주로 중요한 주제예요. 정리한 노트가 있는 단원·주제는 이름에 밑줄이 있고, 누르면 노트로 가요(한 단원이 한 페이지).</p>\n')
+STAR = '<svg viewBox="0 0 16 16" class="{}"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg>'
 toc = []
 for s in DATA:
     sid = s['id']
@@ -190,30 +185,21 @@ for s in DATA:
         u = a['no']
         t_a = {'no': u, 'name': a['name'], 'items': []}
         w(f'      <section class="area" id="u-{u}">\n')
-        filled = any(note_href(sid, u, ii) for ii in range(1, len(a['items']) + 1))
+        filled = sum(1 for ii in range(1, len(a['items']) + 1) if note_href(sid, u, ii))
         aname = f'<a href="{area_rel(sid, u)}">{e(a["name"])}</a>' if filled else e(a['name'])
         tagline = f'<span class="tagline">{e(a["sub"])}</span>' if a.get('sub') else ''
-        w(f'        <div class="area-head"><span class="no cr">{u}단원</span><h3 class="cr">{aname}</h3>{tagline}<span class="cnt">{len(a["items"])}개</span></div>\n')
+        w(f'        <div class="area-head"><span class="no cr">{u}단원</span><h3 class="cr">{aname}</h3>{tagline}<span class="cnt">노트 {filled} / {len(a["items"])}</span></div>\n')
         if a.get('desc'):
             w(f'        <p class="area-desc">{e(a["desc"])}</p>\n')
-        w('        <div class="cols cr" aria-hidden="true"><span>번호</span><span>주제</span><span>토익 포인트</span></div>\n')
         w('        <ol class="rows">\n')
         for ii, it in enumerate(a['items'], 1):
             href = note_href(sid, u, ii)
             t_a['items'].append({'t': it['t'], 'note': bool(href)})
             top = it['star'] == 5
-            w(f'          <li class="item{" top" if top else ""}" id="i-{u}-{ii}"><span class="no cr">{u}.{ii}</span><div class="body">\n')
             name = f'<a class="name" href="{href}">{e(it["t"])}</a>' if href else f'<span class="name">{e(it["t"])}</span>'
-            soon = '' if href else '<span class="soon">준비 중</span>'
-            w(f'            <div class="head">{name}{soon}</div>\n')
-            stars = '★' * it['star'] + '☆' * (5 - it['star'])
-            tags = f'<li class="star{" hot" if top else ""}" title="중요도 {it["star"]} / 5">{stars}</li>' + ('<li title="듣기(Part 1·2)에서 주로 중요">LC</li>' if it.get('lc') else '')
-            w(f'            <ul class="tags" aria-label="중요도">{tags}</ul>\n')
-            w('          </div>\n')
-            if it['d']:
-                w('          <ul class="det" aria-label="토익 포인트">' + ''.join(f'<li>{e(x)}</li>' for x in it['d']) + '</ul></li>\n')
-            else:
-                w('          <div class="det empty"><span class="none" aria-label="토익 포인트 없음">—</span></div></li>\n')
+            lc = '<span class="lc" title="듣기(Part 1·2)에서 주로 중요">LC</span>' if it.get('lc') else ''
+            stars = f'<span class="stars" role="img" aria-label="중요도 {it["star"]} / 5">' + ''.join(STAR.format('on' if k < it['star'] else 'off') for k in range(5)) + '</span>'
+            w(f'          <li class="item{" top" if top else ""}" id="i-{u}-{ii}"><span class="no cr">{u}.{ii}</span><span class="what">{name}{lc}</span>{stars}</li>\n')
         w('        </ol>\n      </section>\n')
         t_s['areas'].append(t_a)
     w('    </section>\n')

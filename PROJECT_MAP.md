@@ -6,7 +6,7 @@
 
 | 파일 | 설명 |
 |---|---|
-| index.html | 첫 화면(GitHub Pages). 레트로 창 + 맨 위 묶음 탭 5개 + 단원 상자마다 `번호 | 주제 | 토익 포인트` 표 + 왼쪽 고정 목차. computer theory 와 달리 주제 이름 아래 꼬리표가 키워드가 아니라 중요도 별(★5 는 묶음 색으로 채우고 이름에 형광펜)이고, 단원 상자에 설명 한 줄이 있음. `npm run index` 로 만듦 |
+| index.html | 첫 화면(GitHub Pages). 레트로 창 + 맨 위 묶음 탭 5개 + 단원 상자마다 주제 목록(번호 · 주제 · 별 다섯 개, 창이 넓으면 두 단) + 왼쪽 고정 목차. computer theory 와 달리 세부내용 열과 줄마다의 준비 중 꼬리표가 없고(단원 머리에 `노트 0 / 14`), 키워드 대신 중요도 별(★5 는 이름에 형광펜), 단원 상자에 설명 한 줄이 있음. 토익 포인트는 첫 화면에 없고 단원 노트의 주제 머리에만 있음. `npm run index` 로 만듦 |
 | basic/·verb/·verbal/·link/·special/ `단원번호/index.html` | 단원 노트 16장(예: `verb/4/`). 단원 머리 + 주제마다 `<article id="n-4-1">`(번호·이름 띠, 중요도·토익 포인트, 공부 칸)이 쭉 이어짐 + 이전·목차·다음 단원. 그림은 단원 폴더 `4-1-fig-1.png` 처럼 주제 번호를 붙임. computer theory 와 달리 번호가 `묶음.단원.주제`가 아니라 `단원.주제` |
 | assets/sidebar.css · assets/sidebar.js | 왼쪽 고정 목차. 첫 화면과 단원 노트가 같은 파일을 불러 씀(`data-root`, 노트는 `data-current`=단원번호). 묶음 › 단원 드롭다운, 좁은 화면은 서랍 |
 | assets/toc.js | 왼쪽 목차 데이터. `scripts/gen_index.py` 가 index.html 과 함께 만듦, 손으로 고치지 않음 |
