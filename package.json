@@ -1,0 +1,15 @@
+{
+  "name": "english-grammar",
+  "private": true,
+  "description": "토익 대비 중학 영문법 공부 노트 — 16단원 · 주제 103개",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "memo": "node scripts/memo.mjs",
+    "index": "python -I scripts/gen_index.py scripts/index-data.json index.html",
+    "notes": "python -I scripts/make_notes.py scripts/index-data.json --docx"
+  }
+}

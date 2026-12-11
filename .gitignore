@@ -37,3 +37,19 @@ desktop.ini
 *.log
 *.tmp
 ~$*
+
+# ── Python·Node 부산물 ──
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# ── 화면 확인용 브라우저(Playwright) 임시 파일 ──
+.playwright-mcp/
+
+# ── 피드백 모드로 쌓인 수정 요청 (공개 저장소라 올리지 않음) ──
+.claude/feedback.md
+.claude/pending-changes.log
+
+# ── 노트 원고(Word) — 작성자 이름이 들어가므로 GitHub 에 올리지 않음 (이 PC · OneDrive 에만) ──
+노트 원고/

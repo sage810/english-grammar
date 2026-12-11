@@ -1,0 +1,147 @@
+[
+{"id":"basic","accent":"#a9dce4","tint":"#e3f3f6","name":"품사와 문장","areas":[
+  {"no":1,"name":"품사","sub":"단어마다 들어갈 자리가 있다","desc":"명사부터 부사까지, 단어가 문장에서 어느 자리에 오는지 먼저 익혀요. 토익 Part 5의 기본이에요.","items":[
+    {"t":"명사 자리","star":5,"lc":false,"d":["관사·소유격·형용사 뒤, 전치사 뒤, 주어·목적어 자리"]},
+    {"t":"사람명사 vs 사물·추상명사","star":3,"lc":false,"d":["applicant vs application, attendee vs attendance"]},
+    {"t":"가산/불가산 명사","star":3,"lc":false,"d":["a/an을 붙일 수 있는지, 복수형이 되는지. information·equipment는 불가산"]},
+    {"t":"복합명사","star":3,"lc":false,"d":["safety regulations, customer satisfaction (앞 명사는 단수 형태 유지)"]},
+    {"t":"인칭대명사의 격","star":4,"lc":false,"d":["주격/목적격/소유격(their own)/소유대명사(theirs) 고르기"]},
+    {"t":"재귀대명사","star":4,"lc":false,"d":["by oneself, 강조 용법. 대명사 격 문제와 함께 출제"]},
+    {"t":"지시·부정대명사","star":3,"lc":false,"d":["those who, that of, another/others, anyone vs whoever"]},
+    {"t":"one ~ the other","star":2,"lc":false,"d":["another / others / the other 구별"]},
+    {"t":"형용사 자리","star":5,"lc":false,"d":["명사 앞, be동사·become·remain 뒤의 보어 자리"]},
+    {"t":"수량 형용사","star":4,"lc":false,"d":["many/much, a few/a little, a number of vs the number of"]},
+    {"t":"each, every, all","star":4,"lc":false,"d":["each/every + 단수명사, all + 복수명사"]},
+    {"t":"-thing + 형용사","star":1,"lc":false,"d":["something new처럼 뒤에서 수식"]},
+    {"t":"부사 자리","star":5,"lc":false,"d":["be/have와 p.p. 사이, 동사 앞뒤, 이미 완전한 문장의 앞뒤"]},
+    {"t":"혼동 부사 / -ly 형용사","star":3,"lc":false,"d":["hard/hardly, late/lately, nearly + 숫자, have yet to. costly·timely·likely는 형용사"]}
+  ]},
+  {"no":2,"name":"문장의 기본","sub":"동사와 의문문","desc":"품사를 엮어 가장 단순한 문장을 만들고, 의문문으로 바꿔 봐요.","items":[
+    {"t":"be동사 현재형","star":1,"lc":false,"d":["기초 개념. 직접 출제는 거의 없음"]},
+    {"t":"일반동사 현재형","star":3,"lc":false,"d":["3인칭 단수 -s (수일치)"]},
+    {"t":"주어-동사 수일치","star":5,"lc":false,"d":["전치사구·관계절 같은 수식어를 걷어내고 진짜 주어 찾기"]},
+    {"t":"there is / are","star":1,"lc":false,"d":["뒤에 오는 명사에 수일치"]},
+    {"t":"비인칭 주어 it","star":1,"lc":false,"d":["날씨·시간·거리를 나타내는 it"]},
+    {"t":"명령문","star":2,"lc":false,"d":["Please + 동사원형 자리"]},
+    {"t":"명령문 + and / or","star":1,"lc":false,"d":["거의 출제되지 않음"]},
+    {"t":"의문문 (be동사/일반동사)","star":2,"lc":true,"d":["Part 2 듣기의 기초"]},
+    {"t":"의문사 의문문","star":4,"lc":true,"d":["Part 2에서 큰 비중"]},
+    {"t":"부가의문문","star":2,"lc":true,"d":["Part 2에서 가끔 출제"]},
+    {"t":"선택 의문문 / 부정 의문문","star":2,"lc":true,"d":["A or B?, Didn't you ~?, Isn't it ~?"]}
+  ]},
+  {"no":3,"name":"문장의 형식","sub":"동사가 문장의 모양을 정한다","desc":"동사 뒤에 무엇이 오는지(목적어, 보어)에 따라 문장 구조가 달라져요.","items":[
+    {"t":"자동사 vs 타동사","star":4,"lc":false,"d":["respond to, comply with. 목적어가 있으면 능동, 없으면 수동으로 판단"]},
+    {"t":"혼동 동사","star":2,"lc":false,"d":["rise/raise, lie/lay"]},
+    {"t":"감각동사 + 형용사 (2형식)","star":3,"lc":false,"d":["토익에서는 remain/become/seem + 형용사 형태로 출제"]},
+    {"t":"수여동사 (4형식)","star":2,"lc":false,"d":["수동태 be offered/given + 명사"]},
+    {"t":"5형식 동사","star":3,"lc":false,"d":["consider/deem + O + 형용사"]},
+    {"t":"형용사를 목적격 보어로 취하는 동사 (make + O + 형용사 포함)","star":3,"lc":false,"d":["keep/find/make + O + 형용사(부사는 안 됨), make ~ available"]}
+  ]}
+]},
+{"id":"verb","accent":"#f9cade","tint":"#fdeaf2","name":"동사","areas":[
+  {"no":4,"name":"시제","sub":"언제 일어난 일인가","desc":"단순 시제에서 완료 시제 순서로 넓혀 가요. 토익에서는 last, since, by the time 같은 단서를 보고 시제를 골라요.","items":[
+    {"t":"현재진행형","star":3,"lc":false,"d":["(LC) Part 1 사진 묘사의 기본 시제, is being p.p. 형태가 단골"]},
+    {"t":"과거시제","star":3,"lc":false,"d":["last, ago, yesterday가 단서"]},
+    {"t":"will / be going to","star":2,"lc":false,"d":["next, upcoming 같은 미래 단서로 시제 고르기"]},
+    {"t":"현재 완료","star":4,"lc":false,"d":["since, for the past ~, over the last ~, recently가 단서"]},
+    {"t":"현재 완료 진행형","star":2,"lc":false,"d":["시제 보기에 가끔 섞여 출제"]},
+    {"t":"과거 완료","star":3,"lc":false,"d":["by the time / before + 과거 → had p.p."]},
+    {"t":"미래완료","star":3,"lc":false,"d":["by the time + 현재시제, by next year → will have p.p."]}
+  ]},
+  {"no":5,"name":"조동사","sub":"동사에 의미를 더한다","desc":"조동사 뒤에는 항상 동사원형이 와요. 토익에서는 should의 도치 용법이 특히 자주 나와요.","items":[
+    {"t":"조동사 can","star":2,"lc":false,"d":["조동사 뒤에는 동사원형"]},
+    {"t":"have to, need to","star":2,"lc":false,"d":["의무·필요 표현"]},
+    {"t":"조동사 should","star":3,"lc":false,"d":["Should you have any questions(가정법 도치), recommend that S + 동사원형"]},
+    {"t":"used to","star":2,"lc":false,"d":["used to V / be used to -ing 구별"]},
+    {"t":"제안·요청 의문문","star":3,"lc":true,"d":["Could you ~?, Why don't you ~?, Would you mind ~?"]},
+    {"t":"조동사 + have p.p.","star":1,"lc":false,"d":["드물게 출제"]}
+  ]},
+  {"no":6,"name":"수동태","sub":"주어가 동작을 당할 때","desc":"시제와 조동사를 배운 뒤라 형태 변화를 이해하기 쉬워요. 능동/수동 구별은 토익에서 가장 많이 나오는 유형 중 하나예요.","items":[
+    {"t":"수동태","star":5,"lc":false,"d":["빈칸 뒤에 목적어가 없으면 수동태(be p.p.)"]},
+    {"t":"조동사가 있는 수동태","star":4,"lc":false,"d":["must be submitted, will be held 등 거의 매회 출제"]}
+  ]}
+]},
+{"id":"verbal","accent":"#fbe6a2","tint":"#fdf5d9","name":"준동사","areas":[
+  {"no":7,"name":"to부정사","sub":"동사를 다른 품사처럼 쓰기 ①","desc":"to + 동사원형이 명사·형용사·부사 역할을 하는 구조를 익혀요.","items":[
+    {"t":"to부정사 명사적·형용사적·부사적 용법","star":4,"lc":false,"d":["in order to, plan to, the ability to, an effort to"]},
+    {"t":"to부정사의 의미상 주어","star":1,"lc":false,"d":["for + 목적격 + to V"]},
+    {"t":"의문사 + to부정사","star":2,"lc":false,"d":["how to, whether to"]},
+    {"t":"too ~ to","star":2,"lc":false,"d":["너무 ~해서 ~할 수 없다"]},
+    {"t":"형용사/부사 + enough + to부정사","star":1,"lc":false,"d":["드물게 출제"]},
+    {"t":"be + 형용사/p.p. + to부정사","star":4,"lc":false,"d":["be scheduled/expected/likely/eager/able to V"]},
+    {"t":"가주어 it / 진주어 (to부정사·that절)","star":3,"lc":false,"d":["It is important/necessary to ~"]}
+  ]},
+  {"no":8,"name":"동명사","sub":"동사를 다른 품사처럼 쓰기 ②","desc":"동사원형 + -ing가 명사 역할을 하는 구조예요. to부정사와 비교하며 공부해요.","items":[
+    {"t":"동명사","star":4,"lc":false,"d":["전치사 뒤 -ing(by -ing), 동명사 vs 명사"]},
+    {"t":"동명사 vs to부정사를 목적어로 취하는 동사","star":3,"lc":false,"d":["consider/avoid/suggest + -ing, plan/decide/aim + to V"]},
+    {"t":"remember / forget / stop + to부정사/동명사","star":1,"lc":false,"d":["이 세 동사의 구별 문제는 드묾"]},
+    {"t":"전치사 to + -ing","star":3,"lc":false,"d":["look forward to, be committed/dedicated to, contribute to + -ing"]}
+  ]},
+  {"no":9,"name":"5형식 심화","sub":"목적격 보어 자리에 준동사가 올 때","desc":"3단원의 5형식에 to부정사와 동사원형을 더해요. 수동형 be required to가 특히 자주 나와요.","items":[
+    {"t":"to부정사를 목적격 보어로 취하는 동사","star":5,"lc":false,"d":["ask/allow/encourage/require + O + to V, 수동형 be required to"]},
+    {"t":"사역동사","star":3,"lc":false,"d":["let/make/have + O + 동사원형, have + O + p.p., help + O + (to) V"]},
+    {"t":"지각동사 (+ O + -ing/동사원형)","star":1,"lc":false,"d":["see/hear + O + -ing/동사원형. 드물게 출제"]}
+  ]},
+  {"no":10,"name":"분사","sub":"동사를 형용사처럼 쓰기","desc":"-ing(능동·진행)와 p.p.(수동·완료) 중 무엇을 고를지가 핵심이에요. 단원 끝에서 준동사(to부정사·동명사·분사)를 한 번에 정리해요.","items":[
+    {"t":"명사를 수식하는 분사 (-ing / p.p.)","star":5,"lc":false,"d":["attached file, revised schedule, experienced staff"]},
+    {"t":"분사구문","star":4,"lc":false,"d":["when/before + -ing, once approved, unless otherwise noted"]},
+    {"t":"동사 자리 vs 준동사 자리","star":4,"lc":false,"d":["문장에 동사가 없으면 동사, 있으면 준동사. 동사 개수 = 접속사 개수 + 1"]}
+  ]}
+]},
+{"id":"link","accent":"#d6c4f5","tint":"#f0e9fc","name":"비교·전치사·접속사·관계사","areas":[
+  {"no":11,"name":"비교","sub":"","desc":"원급 → 비교급 → 최상급 순서로 배우고, 토익에 자주 나오는 강조 표현과 관용 표현으로 마무리해요.","items":[
+    {"t":"원급 비교 as ~ as","star":3,"lc":false,"d":["as ___ as 사이에 형용사가 올지 부사가 올지 고르기"]},
+    {"t":"비교급","star":4,"lc":false,"d":["than이 단서"]},
+    {"t":"최상급","star":4,"lc":false,"d":["the most, one of the + 최상급 + 복수명사, ever"]},
+    {"t":"비교급 강조","star":3,"lc":false,"d":["much/even/far/still + 비교급 (very는 안 됨)"]},
+    {"t":"the 비교급, the 비교급","star":2,"lc":false,"d":["~할수록 더 ~하다"]},
+    {"t":"비교 관용 표현","star":3,"lc":false,"d":["no later than, rather than, no longer, by far + 최상급"]}
+  ]},
+  {"no":12,"name":"전치사","sub":"","desc":"접속사를 배우기 전에 익혀 두면, 13단원에서 둘을 비교하기 쉬워요.","items":[
+    {"t":"시간·기간 전치사","star":4,"lc":false,"d":["by(완료) vs until(계속), for(숫자 기간) vs during(행사·기간명), within(~이내)"]},
+    {"t":"기타 빈출 전치사·구전치사","star":4,"lc":false,"d":["despite, due to, regarding, throughout, among, except, according to, on behalf of"]},
+    {"t":"형용사·동사 + 전치사 짝","star":4,"lc":false,"d":["responsible for, familiar with, comply with, be based on"]}
+  ]},
+  {"no":13,"name":"접속사","sub":"문장과 문장을 잇기","desc":"등위 → 부사절 → 명사절 순서로 배우고, 마지막에 전치사·접속부사와 비교해서 정리해요. ★5 항목이 3개 모여 있는 단원이에요.","items":[
+    {"t":"등위접속사 + 병렬 구조","star":3,"lc":false,"d":["and/but/or 앞뒤는 같은 형태로"]},
+    {"t":"not only A but also B (상관접속사)","star":4,"lc":false,"d":["both/and, either/or, neither/nor 짝 맞추기"]},
+    {"t":"접속사 when","star":3,"lc":false,"d":["시간·조건 부사절에서는 미래 대신 현재시제"]},
+    {"t":"접속사 before / after","star":3,"lc":false,"d":["접속사와 전치사 둘 다 되고, 뒤에 -ing도 가능"]},
+    {"t":"접속사 because","star":4,"lc":false,"d":["because(접속사) vs because of(전치사)"]},
+    {"t":"접속사 since","star":3,"lc":false,"d":["~이래로(현재완료와 함께) / ~때문에"]},
+    {"t":"접속사 as","star":3,"lc":false,"d":["as requested, as mentioned"]},
+    {"t":"조건 접속사 if","star":4,"lc":false,"d":["if, unless, provided that, as long as 구별"]},
+    {"t":"양보/대조 접속사 (though, while)","star":5,"lc":false,"d":["although(접속사) vs despite(전치사)"]},
+    {"t":"그 밖의 부사절 접속사","star":4,"lc":false,"d":["once, as soon as, until, now that, whereas, even if, in case"]},
+    {"t":"so that","star":3,"lc":false,"d":["so that S can ~ (목적)"]},
+    {"t":"so ~ that","star":3,"lc":false,"d":["so + 형용사/부사 + that, such + 명사 + that"]},
+    {"t":"접속사 that (명사절)","star":4,"lc":false,"d":["ensure/confirm/announce that"]},
+    {"t":"if / whether","star":3,"lc":false,"d":["whether or not, whether to (이 둘에는 if를 못 씀)"]},
+    {"t":"간접의문문","star":3,"lc":false,"d":["명사절 자리의 how/what/whether, (LC) Do you know where ~?"]},
+    {"t":"전치사 vs 접속사 vs 접속부사","star":5,"lc":false,"d":["뒤에 명사(구)면 전치사, 주어+동사면 접속사, 문장과 문장 사이면 접속부사"]},
+    {"t":"접속부사","star":5,"lc":false,"d":["however, therefore, moreover, otherwise, nevertheless. Part 6의 핵심"]}
+  ]},
+  {"no":14,"name":"관계사","sub":"절로 명사를 꾸미기","desc":"관계대명사 뒤에는 불완전한 문장, 관계부사 뒤에는 완전한 문장이 와요. 이 구별이 단원 전체의 기준이에요.","items":[
+    {"t":"주격 관계대명사","star":4,"lc":false,"d":["who와 which 중 고르기 + 뒤 동사의 수일치"]},
+    {"t":"목적격 관계대명사","star":3,"lc":false,"d":["생략 가능"]},
+    {"t":"소유격 관계대명사 whose","star":3,"lc":false,"d":["빈칸 뒤에 관사 없는 명사가 오면 whose"]},
+    {"t":"관계대명사 what","star":3,"lc":false,"d":["what vs that (선행사가 있는지로 판단)"]},
+    {"t":"관계대명사의 계속적 용법","star":3,"lc":false,"d":[", which / , most of whom"]},
+    {"t":"관계부사 (when, where, why, how)","star":3,"lc":false,"d":["where/when vs which (뒤 문장이 완전한지로 판단)"]},
+    {"t":"전치사 + 관계대명사","star":2,"lc":false,"d":["in which, by which (뒤에 완전한 문장)"]},
+    {"t":"복합관계사","star":3,"lc":false,"d":["whoever, whatever, whichever, however + 형용사/부사 + S + V"]}
+  ]}
+]},
+{"id":"special","accent":"#c5e8c0","tint":"#e7f5e4","name":"가정법·특수 구문","areas":[
+  {"no":15,"name":"가정법","sub":"","desc":"토익에서는 가정법 과거보다 도치 형태(Should you ~)와 요구·제안 동사 뒤의 동사원형이 더 자주 나와요.","items":[
+    {"t":"가정법 과거","star":3,"lc":false,"d":["If S + 과거동사, S + would + 동사원형"]},
+    {"t":"가정법 과거완료","star":3,"lc":false,"d":["If S had p.p., S would have p.p."]},
+    {"t":"가정법 도치 (if 생략)","star":4,"lc":false,"d":["Should you have any questions ~, Had I known ~"]},
+    {"t":"요구·제안 동사 + that + 동사원형","star":4,"lc":false,"d":["recommend/request/require that S + 동사원형, It is essential that ~"]}
+  ]},
+  {"no":16,"name":"특수 구문","sub":"","desc":"어순이 바뀌는 구문으로 마무리해요.","items":[
+    {"t":"it is ~ that 강조구문","star":1,"lc":false,"d":["드물게 출제"]},
+    {"t":"도치","star":3,"lc":false,"d":["Attached/Enclosed is ~, Only after ~, 가정법 도치"]}
+  ]}
+]}
+]
