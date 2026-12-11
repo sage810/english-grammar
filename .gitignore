@@ -1,0 +1,39 @@
+# ── 키·비밀번호·인증 정보 (절대 커밋 금지) ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+secrets.*
+credentials.*
+*credentials*.json
+service-account*.json
+client_secret*.json
+token.json
+.npmrc
+.pypirc
+.netrc
+id_rsa*
+id_ed25519*
+
+# ── Claude Code 개인 설정 ──
+.claude/settings.local.json
+
+# ── OS·에디터 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# ── 로그·임시 파일 ──
+*.log
+*.tmp
+~$*
