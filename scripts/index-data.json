@@ -74,7 +74,6 @@
   {"no":8,"name":"동명사(~ing)","sub":"동사를 다른 품사처럼 쓰기 ②","desc":"동사원형 + -ing가 명사 역할을 하는 구조예요. to부정사와 비교하며 공부해요.","items":[
     {"t":"동명사(~ing)","star":4,"lc":false,"d":["전치사 뒤 -ing(by -ing), 동명사(~ing) vs 명사"]},
     {"t":"동명사(~ing) vs to부정사를 목적어로 취하는 동사","star":3,"lc":false,"d":["consider/avoid/suggest + -ing, plan/decide/aim + to V"]},
-    {"t":"remember / forget / stop + to부정사/동명사(~ing)","star":1,"lc":false,"d":["이 세 동사의 구별 문제는 드묾"]},
     {"t":"전치사 to + -ing","star":3,"lc":false,"d":["look forward to, be committed/dedicated to, contribute to + -ing"]}
   ]},
   {"no":9,"name":"5형식 심화","sub":"목적격 보어 자리에 준동사가 올 때","desc":"3단원의 5형식에 to부정사와 동사원형을 더해요. 수동형 be required to가 특히 자주 나와요.","items":[
