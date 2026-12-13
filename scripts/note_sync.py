@@ -415,7 +415,7 @@ def sections_html(sections, slug):
                 k += run
             else:
                 html = block_html(bl[k], '        ')
-                if d == 0 and bl[k]['t'] == 'p': html = html.replace('<p>', '<p class="n1">', 1)   # 1. 2. 3. 번호 문단 (위 여백을 더 준다)
+                if d in (0, 1) and bl[k]['t'] == 'p': html = html.replace('<p>', f'<p class="n{d + 1}">', 1)   # 1. 2. 3. → n1, (1) (2) → n2 번호 문단 (크기·여백)
                 k += 1
             if depth and parts and parts[-1][0] == depth: parts[-1][1].append(html)
             else: parts.append((depth, [html]))
