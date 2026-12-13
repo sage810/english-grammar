@@ -38,26 +38,23 @@ CSS = """
   @font-face{font-family:'Maplestory';font-weight:700;src:url(fonts/Maplestory-700.woff2) format('woff2');font-display:swap}
   :root{--ink:#4b3b6b;--paper:#fffdf7;--page:#e7e3f7;--grid:#d8d2ee;--soft:#fffaee;--muted:#5f4f86;--line:rgba(75,59,107,.16);--guide:rgba(75,59,107,.28);--sh:rgba(75,59,107,.18);--focus:#d9488f}
   *{box-sizing:border-box}
-  @font-face{font-family:'NEXON Lv2 Gothic';font-weight:400;src:url(fonts/NEXONLv2Gothic-Regular.subset.woff2) format('woff2');font-display:swap}
-  body{margin:0;padding:24px 16px 48px;color:var(--ink);font-family:'NEXON Lv2 Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+  body{margin:0;padding:24px 16px 48px;color:var(--ink);font-family:'Maplestory','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:300;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
     background-color:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .cr{font-family:'CookieRun','Maplestory',sans-serif;font-weight:700}
   .window{max-width:1040px;margin:0 auto;background:var(--paper);border:4px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 rgba(75,59,107,.22)}
   /* 제목줄 */
-  .titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 20px;border-bottom:4px solid var(--ink);border-radius:12px 12px 0 0;
+  .titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 20px 0;border-bottom:4px solid var(--ink);border-radius:12px 12px 0 0;
     background:linear-gradient(90deg,#f9cade 0%,#d6c4f5 55%,#c4d8f7 100%)}
   .titlebar h1{margin:0;font-size:26px;line-height:1.2;white-space:nowrap}
-  .titlebar .sub{font-size:15px}
   .count{margin-left:auto;padding:4px 12px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);box-shadow:3px 3px 0 rgba(75,59,107,.25);font-size:14px;white-space:nowrap}
-  /* 과목 탭 */
-  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px 20px 0}
-  .tabs{display:flex;flex-wrap:wrap;gap:8px}
-  .tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:3px 3px 0 rgba(75,59,107,.25);
-    color:var(--ink);font-size:17px;line-height:1.2;cursor:pointer}
-  .tab .n{font-family:'Maplestory',sans-serif;font-size:13px}
-  .tab[aria-selected="true"]{background:var(--accent);transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(75,59,107,.25)}
+  /* 폴더 탭(피드백 시안 B): 제목줄 맨 아래 줄에서 제목줄 아래 테두리에 걸친다. 묶음마다 자기 색을 연하게 띠고, 고른 탭만 진한 색으로 솟는다. 단원 범위는 알약 꼬리표 */
+  .tabs{display:flex;gap:6px;width:100%;margin-top:4px;align-items:flex-end}
+  .tab{flex:1 1 auto;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:58px;margin-bottom:-4px;padding:8px 14px;
+    border:3px solid var(--ink);border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 38%,var(--paper));color:var(--ink);font-size:16px;line-height:1.2;cursor:pointer}
+  .tab .n{padding:1px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-family:'Maplestory',sans-serif;font-size:12px;line-height:1.4}
+  .tab[aria-selected="true"]{min-height:68px;background:var(--accent);border-bottom-color:var(--accent)}
   /* 본문 */
   main{padding:20px 20px 32px}
   .notice{margin:0 0 20px;padding:12px 16px;border:3px solid var(--ink);border-radius:11px;background:var(--soft);font-size:15px;text-wrap:pretty}
@@ -94,20 +91,30 @@ CSS = """
   @container (min-width:720px){
     .rows{columns:2;column-gap:0;column-rule:2px dashed var(--guide)}
   }
+  /* 제목줄 한 줄(피드백 시안 A): 창이 넓으면 왼쪽에 제목·연결된 자료, 같은 줄 오른쪽에 폴더 탭 */
+  @container (min-width:880px){
+    .titlebar{display:grid;grid-template-columns:auto 1fr;column-gap:20px;padding-top:12px}
+    .titlebar h1{grid-column:1;grid-row:1;align-self:end}
+    .count{grid-column:1;grid-row:2;justify-self:start;align-self:start;margin:6px 0 12px;padding:2px 8px;border-width:2px;box-shadow:none;font-size:12px}
+    .tabs{grid-column:2;grid-row:1 / 3;width:auto;margin-top:0;align-self:end}
+    .tab{padding:8px 10px;font-size:15px}
+  }
   /* 마우스가 있는 기기에서만 — 휴대폰에서 누른 뒤 색이 남지 않게 */
   @media (hover:hover){
-    .tab[aria-selected="false"]:hover{background:var(--soft)}
+    .tab[aria-selected="false"]:hover{background:color-mix(in srgb,var(--accent) 65%,var(--paper))}
     .item a.name:hover,.area-head h3 a:hover{text-decoration-color:var(--ink)}
   }
   @media (max-width:640px){
     .item{grid-template-columns:40px minmax(0,1fr) auto;padding:6px 12px}
     .item > .no{font-size:13px}
+    .titlebar{padding-bottom:16px}
+    .tabs{flex-wrap:wrap}
+    .tab,.tab[aria-selected="true"]{flex:1 1 40%;min-height:58px;margin:0;border-radius:10px;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
   }
   @media (max-width:520px){
     body{padding:12px 12px 32px}
     .titlebar h1{font-size:22px}
     .count{margin-left:0}
-    .bar{padding:16px 12px 0}
     main{padding:16px 12px 24px}
   }
 """
@@ -160,19 +167,18 @@ w('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name
 w(f'<title>토익 대비 중학 영문법 공부 노트</title>\n<meta name="description" content="품사부터 특수 구문까지 {n_areas}단원 · 주제 {n_items}개와 토익 포인트">\n<link rel="icon" href="data:,">\n<script>document.documentElement.classList.add(\'js\')</script>\n<style>')
 w(CSS)
 w('</style>\n<link rel="stylesheet" href="assets/sidebar.css">\n</head>\n<body>\n<div class="window">\n')
-w('  <header class="titlebar">\n    <h1 class="cr">영문법</h1>\n    <span class="sub">토익 대비 중학 영문법 공부 노트</span>\n')
-w(f'    <span class="count">연결된 자료 {n_linked} / {n_items}</span>\n  </header>\n')
+w('  <header class="titlebar">\n    <h1 class="cr">영문법</h1>\n')
+w(f'    <span class="count">연결된 자료 {n_linked} / {n_items}</span>\n')
 
 # 묶음 탭
 span = lambda s: f'{s["areas"][0]["no"]}~{s["areas"][-1]["no"]}단원'
-w('  <div class="bar">\n    <div class="tabs" role="tablist" aria-label="묶음">\n')
+w('    <div class="tabs" role="tablist" aria-label="묶음">\n')
 for si, s in enumerate(DATA):
     sid = s['id']
     w(f'      <button type="button" class="tab cr" role="tab" id="t-{sid}" data-id="{sid}" aria-controls="p-{sid}" aria-selected="{"true" if si == 0 else "false"}" style="--accent:{s["accent"]}">{e(s["name"])} <span class="n">{span(s)}</span></button>\n')
-w('    </div>\n  </div>\n')
+w('    </div>\n  </header>\n')
 
 w('  <main>\n')
-w(f'    <p class="notice">{n_areas}단원 · 주제 {n_items}개를 앞 단원을 알아야 다음 단원이 이해되는 순서로 놓았어요. 별은 토익 Part 5·6 출제 경향으로 붙인 중요도(공식 통계가 아니라 참고용), ‘LC’는 듣기 Part 1·2에서 주로 중요한 주제예요. 정리한 노트가 있는 단원·주제는 이름에 밑줄이 있고, 누르면 노트로 가요(한 단원이 한 페이지).</p>\n')
 STAR = '<svg viewBox="0 0 16 16" class="{}"><path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.4L8 11.5l-3.9 2.1.8-4.4-3.2-3 4.4-.6z"/></svg>'
 toc = []
 for s in DATA:

@@ -292,7 +292,7 @@ def runs_html(runs):
 
 def gloss_html(top, bottom):
     # 암기 줄 짝맞춤: 밑줄 글자가 있는 한 칸 줄 + 바로 아래 영어 줄 → 밑줄 글자마다 영어 덩어리 하나씩 위아래로 묶는다.
-    # 영어는 처음엔 가려 두고 누르면 보인다(체크박스, 다시 누르면 가림). 짝맞춤 줄이 든 표 바로 아래(표 밖)엔 모두 가리기·보이기 버튼
+    # 영어는 처음엔 보이고 누르면 가려진다(체크박스, 다시 누르면 보임). 짝맞춤 줄이 든 표 바로 아래(표 밖)엔 모두 가리기·보이기 버튼
     # 영어는 공백으로 나누되 쉼표 뒤 공백(decide, decline)은 한 덩어리. 개수가 안 맞으면 None (원래대로 두 줄)
     if len(top) != 1 or len(bottom) != 1 or top[0]['th'] or bottom[0]['th']: return None
     tr, br = top[0]['runs'], bottom[0]['runs']
@@ -305,7 +305,7 @@ def gloss_html(top, bottom):
     words = re.split(r'(?<!,)\s+', ''.join(r['t'] for r in br).strip())
     if len(words) != len(segs) or len(segs) < 2: return None
     return '<span class="gloss">' + ''.join(
-        f'<span class="g"><span class="k">{runs_html(clean(sg))}</span><label class="e"><input type="checkbox" aria-label="영어 보기"><span>{e(w)}</span></label></span>' for sg, w in zip(segs, words)) + '</span>'
+        f'<span class="g"><span class="k">{runs_html(clean(sg))}</span><label class="e"><input type="checkbox" aria-label="영어 보기" checked><span>{e(w)}</span></label></span>' for sg, w in zip(segs, words)) + '</span>'
 
 
 def gloss_buttons():

@@ -32,9 +32,8 @@ def page(k):
     for ii, it in enumerate(a['items'], 1):
         slug = f'{u}-{ii}'
         w(f'\n    <article class="topic" id="n-{slug}">\n')
-        w(f'      <div class="topic-head"><span class="no cr">{u}.{ii}</span><h2 class="cr">{e(it["t"])}</h2></div>\n')
         tags = f'<li class="star" title="중요도 {it["star"]} / 5">{stars(it["star"])}</li>' + ('<li title="듣기(Part 1·2)에서 주로 중요">LC</li>' if it.get('lc') else '')
-        w(f'      <ul class="tags" aria-label="중요도">{tags}</ul>\n')
+        w(f'      <div class="topic-head"><span class="no cr">{u}.{ii}</span><h2 class="cr">{e(it["t"])}</h2><ul class="tags" aria-label="중요도">{tags}</ul></div>\n')
         if it['d']:
             w('      <ul class="det" aria-label="토익 포인트">' + ''.join(f'<li><span class="br" aria-hidden="true">└</span><span>{e(x)}</span></li>' for x in it['d']) + '</ul>\n')
         w(f'      <!-- 칸: Word 원고(노트 원고/…/{u} ….docx)를 반영하면 이 줄 아래 공부 칸이 바뀌어요 -->\n')
