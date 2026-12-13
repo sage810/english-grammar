@@ -89,8 +89,12 @@ main{padding:20px 20px 32px}
 code{padding:1px 4px;border-radius:4px;background:var(--tint);font-family:Consolas,'D2Coding',monospace;font-size:.92em}
 pre{overflow-x:auto;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--soft);line-height:1.5}
 pre code{padding:0;background:none}
-table{width:100%;margin:12px 0;border-collapse:collapse;font-size:15px}
-th,td{padding:8px 12px;border:2px solid var(--line);text-align:left;vertical-align:top}
+/* 표: 종이 카드(시안 A, 피드백) — 흐릿한 바깥선 + 둥근 모서리, 안쪽 선도 흐릿하게, 여러 칸 줄의 첫 칸은 연한 종이색 */
+table{width:100%;margin:12px 0;border-collapse:separate;border-spacing:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);font-size:15px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top}
+tr + tr > *,thead + tbody > tr:first-child > *{border-top:2px solid var(--line)}
+tr > * + *{border-left:2px solid var(--line)}
+tr > td:first-child:not(:only-child){background:var(--soft)}
 #s-8-2-1 > table:first-of-type td,#s-8-2-1 > table:nth-of-type(3) td{font-family:'Maplestory',sans-serif;font-weight:300}   /* 8.2 to부정사만·동명사만 받는 동사 목록: 메이플스토리 (요청) */
 #s-8-2-1 > table:nth-of-type(2) td,#s-8-2-1 > table:nth-of-type(4) td{font-family:'CookieRun Hangul','Maplestory',sans-serif;font-weight:300}   /* 8.2 암기 문장: 한글 쿠키런 Regular · 영어 메이플스토리 Light (요청) */
 th{background:var(--tint)}
