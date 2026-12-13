@@ -45,16 +45,15 @@ CSS = """
   .cr{font-family:'CookieRun','Maplestory',sans-serif;font-weight:700}
   .window{max-width:1040px;margin:0 auto;background:var(--paper);border:4px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 rgba(75,59,107,.22)}
   /* 제목줄 */
-  .titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 20px 0;border-bottom:4px solid var(--ink);border-radius:12px 12px 0 0;
+  .titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:16px 20px;border-bottom:4px solid var(--ink);border-radius:12px 12px 0 0;
     background:linear-gradient(90deg,#f9cade 0%,#d6c4f5 55%,#c4d8f7 100%)}
   .titlebar h1{margin:0;font-size:26px;line-height:1.2;white-space:nowrap}
   .count{margin-left:auto;padding:4px 12px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);box-shadow:3px 3px 0 rgba(75,59,107,.25);font-size:14px;white-space:nowrap}
-  /* 폴더 탭(피드백 시안 B): 제목줄 맨 아래 줄에서 제목줄 아래 테두리에 걸친다. 묶음마다 자기 색을 연하게 띠고, 고른 탭만 진한 색으로 솟는다. 단원 범위는 알약 꼬리표 */
-  .tabs{display:flex;gap:6px;width:100%;margin-top:4px;align-items:flex-end}
-  .tab{flex:1 1 auto;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:58px;margin-bottom:-4px;padding:8px 14px;
-    border:3px solid var(--ink);border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 38%,var(--paper));color:var(--ink);font-size:16px;line-height:1.2;cursor:pointer}
-  .tab .n{padding:1px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-family:'Maplestory',sans-serif;font-size:12px;line-height:1.4}
-  .tab[aria-selected="true"]{min-height:68px;background:var(--accent);border-bottom-color:var(--accent)}
+  /* 묶음 탭: 노트와 같은 한 덩어리 알약(시안 J, 피드백) — 잉크 테두리 안에 탭 다섯, 고른 묶음 칸만 묶음 색 + 테두리. 좁으면 줄을 바꾼다 */
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:3px 3px 0 rgba(75,59,107,.25)}
+  .tab{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid transparent;border-radius:9px;background:none;
+    color:var(--ink);font-size:16px;line-height:1.2;white-space:nowrap;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--ink)}
   /* 본문 */
   main{padding:20px 20px 32px}
   .notice{margin:0 0 20px;padding:12px 16px;border:3px solid var(--ink);border-radius:11px;background:var(--soft);font-size:15px;text-wrap:pretty}
@@ -91,29 +90,27 @@ CSS = """
   @container (min-width:720px){
     .rows{columns:2;column-gap:0;column-rule:2px dashed var(--guide)}
   }
-  /* 제목줄 한 줄(피드백 시안 A): 창이 넓으면 왼쪽에 제목·연결된 자료, 같은 줄 오른쪽에 폴더 탭 */
+  /* 제목줄 한 줄(피드백 시안 A): 창이 넓으면 왼쪽에 제목·연결된 자료, 같은 줄 오른쪽 끝에 알약 탭 */
   @container (min-width:880px){
-    .titlebar{display:grid;grid-template-columns:auto 1fr;column-gap:20px;padding-top:12px}
+    .titlebar{display:grid;grid-template-columns:auto 1fr;column-gap:20px;padding:12px 20px}
     .titlebar h1{grid-column:1;grid-row:1;align-self:end}
-    .count{grid-column:1;grid-row:2;justify-self:start;align-self:start;margin:6px 0 12px;padding:2px 8px;border-width:2px;box-shadow:none;font-size:12px}
-    .tabs{grid-column:2;grid-row:1 / 3;width:auto;margin-top:0;align-self:end}
-    .tab{padding:8px 10px;font-size:15px}
+    .count{grid-column:1;grid-row:2;justify-self:start;align-self:start;margin:6px 0 0;padding:2px 8px;border-width:2px;box-shadow:none;font-size:12px}
+    .tabs{grid-column:2;grid-row:1 / 3;justify-self:end;align-self:center}
   }
   /* 마우스가 있는 기기에서만 — 휴대폰에서 누른 뒤 색이 남지 않게 */
   @media (hover:hover){
-    .tab[aria-selected="false"]:hover{background:color-mix(in srgb,var(--accent) 65%,var(--paper))}
+    .tab[aria-selected="false"]:hover{background:var(--soft)}
     .item a.name:hover,.area-head h3 a:hover{text-decoration-color:var(--ink)}
   }
   @media (max-width:640px){
     .item{grid-template-columns:40px minmax(0,1fr) auto;padding:6px 12px}
     .item > .no{font-size:13px}
-    .titlebar{padding-bottom:16px}
-    .tabs{flex-wrap:wrap}
-    .tab,.tab[aria-selected="true"]{flex:1 1 40%;min-height:58px;margin:0;border-radius:10px;border-bottom:3px solid var(--ink);overflow-wrap:anywhere}
   }
   @media (max-width:520px){
     body{padding:12px 12px 32px}
     .titlebar h1{font-size:22px}
+    .tabs{gap:2px}
+    .tab{padding:6px 10px;font-size:15px}
     .count{margin-left:0}
     main{padding:16px 12px 24px}
   }
@@ -175,7 +172,7 @@ span = lambda s: f'{s["areas"][0]["no"]}~{s["areas"][-1]["no"]}단원'
 w('    <div class="tabs" role="tablist" aria-label="묶음">\n')
 for si, s in enumerate(DATA):
     sid = s['id']
-    w(f'      <button type="button" class="tab cr" role="tab" id="t-{sid}" data-id="{sid}" aria-controls="p-{sid}" aria-selected="{"true" if si == 0 else "false"}" style="--accent:{s["accent"]}">{e(s["name"])} <span class="n">{span(s)}</span></button>\n')
+    w(f'      <button type="button" class="tab cr" role="tab" id="t-{sid}" data-id="{sid}" aria-controls="p-{sid}" aria-selected="{"true" if si == 0 else "false"}" style="--accent:{s["accent"]}">{e(s["name"])}</button>\n')
 w('    </div>\n  </header>\n')
 
 w('  <main>\n')
