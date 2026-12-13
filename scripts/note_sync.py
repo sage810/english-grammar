@@ -252,6 +252,7 @@ def docx_to_model(path, note_dir=None):
                 new = {'t': 'list', 'ordered': False, 'items': [], 'dash': True}; sec['blocks'].append(new); stack = [(0, new)]
             stack = stack[:1]; stack[0][1]['items'].append({'runs': body, 'children': [], 'figs': []}); continue
         first = int(ind.get(W + 'firstLine') or 0) if ind is not None else 0
+        first = first or ''.join(r.get('t', '') for r in runs)[:1] == ' '   # 줄 맨 앞 Tab·공백도 첫 줄 들여쓰기로 본다
         if stack and (left or (first and stack[0][1].get('dash'))) and text != EMPTY:   # 목록 안에서 번호 없이 들여쓴 계속 줄 → 그 깊이의 앞 항목에 줄바꿈으로 붙인다 ('-' 항목 뒤는 첫 줄 들여쓰기도)
             lvl = max(0, round(left / 400) - 1)
             host = next((lst['items'][-1] for lv, lst in reversed(stack) if lv <= lvl and lst['items']), None)
@@ -386,21 +387,37 @@ def block_html(b, ind):
     return ''
 
 
+def outline_depth(b):
+    # 원고 번호 단계: 1. → 0, (1) → 1, ① → 2. 그 아래 글은 다음 번호가 나올 때까지 같은 단계로 들여쓴다 (소제목이 나오면 0)
+    if b['t'] in ('h3', 'h4'): return 0
+    if b['t'] != 'p': return None
+    t = ''.join(r.get('t', '') for r in b['runs'] if not r.get('br')).lstrip()
+    if re.match(r'\d+\.\s', t): return 0
+    if re.match(r'\(\d+\)', t): return 1
+    if re.match('[①-⑳]', t): return 2
+    return None
+
+
 def sections_html(sections, slug):
     if not sections:
         sections = [{'name': '', 'blocks': [{'t': 'empty'}]}]
     out = []
     for i, s in enumerate(sections):
         parts, bl = [], s['blocks']
-        k = 0
+        k = 0; depth = 0
         while k < len(bl):
+            d = outline_depth(bl[k])
+            if d is not None: depth = d
             run = 0
             while k + run < len(bl) and bl[k + run]['t'] == 'img': run += 1
             if run >= 2:   # 그림이 연달아 있으면 가로 한 줄로 (<div class="figs">)
-                parts.append('        <div class="figs">\n' + '\n'.join(fig_html(f, '          ') for f in bl[k:k + run]) + '\n        </div>')
+                html = '        <div class="figs">\n' + '\n'.join(fig_html(f, '          ') for f in bl[k:k + run]) + '\n        </div>'
                 k += run
             else:
-                parts.append(block_html(bl[k], '        ')); k += 1
+                html = block_html(bl[k], '        '); k += 1
+            if depth and parts and parts[-1][0] == depth: parts[-1][1].append(html)
+            else: parts.append((depth, [html]))
+        parts = ['\n'.join(h) if not dp else f'        <div class="in{dp}">\n' + '\n'.join(h) + '\n        </div>' for dp, h in parts]
         out.append(f'      <section class="part" id="s-{slug}-{i + 1}">\n        <h3>{e(s["name"])}</h3>\n' +
                    '\n'.join(parts) + '\n      </section>')
     return '\n'.join(out)

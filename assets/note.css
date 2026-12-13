@@ -59,6 +59,7 @@ main{padding:20px 20px 32px}
 .part p,.part li{font-size:16px;line-height:1.7;text-wrap:pretty}
 .part ul,.part ol{margin:0;padding-left:24px}
 .part li + li{margin-top:4px}
+.part .in1{margin-left:24px}.part .in2{margin-left:48px}   /* 원고 번호 단계 들여쓰기: (1) 한 단계, ① 두 단계 (1. 은 그대로) */
 .part li > ul,.part li > ol{margin-top:4px}
 .part ul ul{list-style:circle}
 .part ul ul ul{list-style:square}
@@ -90,8 +91,8 @@ pre{overflow-x:auto;padding:12px 16px;border:2px solid var(--ink);border-radius:
 pre code{padding:0;background:none}
 table{width:100%;margin:12px 0;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 12px;border:2px solid var(--line);text-align:left;vertical-align:top}
-#s-8-2-1 table:first-of-type td,#s-8-2-1 table:nth-of-type(3) td{font-family:'Maplestory',sans-serif;font-weight:300}   /* 8.2 to부정사만·동명사만 받는 동사 목록: 메이플스토리 (요청) */
-#s-8-2-1 table:nth-of-type(2) td,#s-8-2-1 table:nth-of-type(4) td{font-family:'CookieRun Hangul','Maplestory',sans-serif;font-weight:300}   /* 8.2 암기 문장: 한글 쿠키런 Regular · 영어 메이플스토리 Light (요청) */
+#s-8-2-1 > table:first-of-type td,#s-8-2-1 > table:nth-of-type(3) td{font-family:'Maplestory',sans-serif;font-weight:300}   /* 8.2 to부정사만·동명사만 받는 동사 목록: 메이플스토리 (요청) */
+#s-8-2-1 > table:nth-of-type(2) td,#s-8-2-1 > table:nth-of-type(4) td{font-family:'CookieRun Hangul','Maplestory',sans-serif;font-weight:300}   /* 8.2 암기 문장: 한글 쿠키런 Regular · 영어 메이플스토리 Light (요청) */
 th{background:var(--tint)}
 img{max-width:100%;height:auto}
 
