@@ -414,7 +414,9 @@ def sections_html(sections, slug):
                 html = '        <div class="figs">\n' + '\n'.join(fig_html(f, '          ') for f in bl[k:k + run]) + '\n        </div>'
                 k += run
             else:
-                html = block_html(bl[k], '        '); k += 1
+                html = block_html(bl[k], '        ')
+                if d == 0 and bl[k]['t'] == 'p': html = html.replace('<p>', '<p class="n1">', 1)   # 1. 2. 3. 번호 문단 (위 여백을 더 준다)
+                k += 1
             if depth and parts and parts[-1][0] == depth: parts[-1][1].append(html)
             else: parts.append((depth, [html]))
         parts = ['\n'.join(h) if not dp else f'        <div class="in{dp}">\n' + '\n'.join(h) + '\n        </div>' for dp, h in parts]

@@ -57,6 +57,7 @@ main{padding:20px 20px 32px}
 .part h4{margin:24px 0 8px;font-family:'Maplestory',sans-serif;font-size:18px;font-weight:700;line-height:1.4}
 .part h5{margin:16px 0 4px;font-family:'Maplestory',sans-serif;font-size:16px;font-weight:700;line-height:1.4;color:var(--muted)}
 .part p,.part li{font-size:16px;line-height:1.7;text-wrap:pretty}
+.part p.n1:not(:nth-child(2)){margin-top:40px}   /* 1. 2. 3. 번호 문단 위 여백 (피드백) — 칸 첫 줄은 그대로 */
 .part ul,.part ol{margin:0;padding-left:24px}
 .part li + li{margin-top:4px}
 .part .in1{margin-left:24px}.part .in2{margin-left:48px}   /* 원고 번호 단계 들여쓰기: (1) 한 단계, ① 두 단계 (1. 은 그대로) */
