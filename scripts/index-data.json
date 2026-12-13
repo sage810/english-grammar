@@ -71,10 +71,10 @@
     {"t":"be + 형용사/p.p. + to부정사","star":4,"lc":false,"d":["be scheduled/expected/likely/eager/able to V"]},
     {"t":"가주어 it / 진주어 (to부정사·that절)","star":3,"lc":false,"d":["It is important/necessary to ~"]}
   ]},
-  {"no":8,"name":"동명사","sub":"동사를 다른 품사처럼 쓰기 ②","desc":"동사원형 + -ing가 명사 역할을 하는 구조예요. to부정사와 비교하며 공부해요.","items":[
-    {"t":"동명사","star":4,"lc":false,"d":["전치사 뒤 -ing(by -ing), 동명사 vs 명사"]},
-    {"t":"동명사 vs to부정사를 목적어로 취하는 동사","star":3,"lc":false,"d":["consider/avoid/suggest + -ing, plan/decide/aim + to V"]},
-    {"t":"remember / forget / stop + to부정사/동명사","star":1,"lc":false,"d":["이 세 동사의 구별 문제는 드묾"]},
+  {"no":8,"name":"동명사(~ing)","sub":"동사를 다른 품사처럼 쓰기 ②","desc":"동사원형 + -ing가 명사 역할을 하는 구조예요. to부정사와 비교하며 공부해요.","items":[
+    {"t":"동명사(~ing)","star":4,"lc":false,"d":["전치사 뒤 -ing(by -ing), 동명사(~ing) vs 명사"]},
+    {"t":"동명사(~ing) vs to부정사를 목적어로 취하는 동사","star":3,"lc":false,"d":["consider/avoid/suggest + -ing, plan/decide/aim + to V"]},
+    {"t":"remember / forget / stop + to부정사/동명사(~ing)","star":1,"lc":false,"d":["이 세 동사의 구별 문제는 드묾"]},
     {"t":"전치사 to + -ing","star":3,"lc":false,"d":["look forward to, be committed/dedicated to, contribute to + -ing"]}
   ]},
   {"no":9,"name":"5형식 심화","sub":"목적격 보어 자리에 준동사가 올 때","desc":"3단원의 5형식에 to부정사와 동사원형을 더해요. 수동형 be required to가 특히 자주 나와요.","items":[
@@ -82,7 +82,7 @@
     {"t":"사역동사","star":3,"lc":false,"d":["let/make/have + O + 동사원형, have + O + p.p., help + O + (to) V"]},
     {"t":"지각동사 (+ O + -ing/동사원형)","star":1,"lc":false,"d":["see/hear + O + -ing/동사원형. 드물게 출제"]}
   ]},
-  {"no":10,"name":"분사","sub":"동사를 형용사처럼 쓰기","desc":"-ing(능동·진행)와 p.p.(수동·완료) 중 무엇을 고를지가 핵심이에요. 단원 끝에서 준동사(to부정사·동명사·분사)를 한 번에 정리해요.","items":[
+  {"no":10,"name":"분사","sub":"동사를 형용사처럼 쓰기","desc":"-ing(능동·진행)와 p.p.(수동·완료) 중 무엇을 고를지가 핵심이에요. 단원 끝에서 준동사(to부정사·동명사(~ing)·분사)를 한 번에 정리해요.","items":[
     {"t":"명사를 수식하는 분사 (-ing / p.p.)","star":5,"lc":false,"d":["attached file, revised schedule, experienced staff"]},
     {"t":"분사구문","star":4,"lc":false,"d":["when/before + -ing, once approved, unless otherwise noted"]},
     {"t":"동사 자리 vs 준동사 자리","star":4,"lc":false,"d":["문장에 동사가 없으면 동사, 있으면 준동사. 동사 개수 = 접속사 개수 + 1"]}
