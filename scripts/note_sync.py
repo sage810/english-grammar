@@ -245,6 +245,11 @@ def docx_to_model(path, note_dir=None):
                 stack.append((lvl, new))
             stack[-1][1]['items'].append({'runs': clean(runs), 'children': [], 'figs': []})
             continue
+        if stack and left and text != EMPTY:   # 목록 안에서 번호 없이 들여쓴 계속 줄 → 그 깊이의 앞 항목에 줄바꿈으로 붙인다
+            lvl = max(0, round(left / 400) - 1)
+            host = next((lst['items'][-1] for lv, lst in reversed(stack) if lv <= lvl and lst['items']), None)
+            if host is not None:
+                host['runs'] += [{'t': '', 'br': True}] + clean(runs); continue
         stack = []
         if text == EMPTY: continue
         sec['blocks'].append({'t': 'p', 'runs': clean(runs)})
