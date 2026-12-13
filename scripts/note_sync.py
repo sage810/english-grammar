@@ -19,6 +19,7 @@ MUTED = '5F4F86'
 EMPTY = '아직 비어 있어요.'
 HILITE = {'yellow': 'hy', 'magenta': 'hp', 'red': 'hp', 'green': 'hm', 'darkCyan': 'hm', 'darkGreen': 'hm', 'darkMagenta': 'hv', 'blue': 'hs', 'cyan': 'hs', 'darkBlue': 'hs'}   # Word 형광펜 색 → 노트 형광펜 class
 SHADE = {'FDEEB5': 'hy', 'FBD9E7': 'hp', 'CDEEE0': 'hm', 'E2D7F8': 'hv', 'CDE4F8': 'hs'}   # 원고의 '형광 …' 글자 스타일(또는 같은 색 글자 음영) → 노트 형광펜 class
+NUM_NOTE = '※ 번호 매기는 방식'   # 원고 맨 뒤 안내 — 이 줄부터는 노트에 반영하지 않는다
 OUTLINE = re.compile(r'\d+\.\s|\(\d+\)|[①-⑳]')   # 원고 번호 단계 머리 (1. › (1) › ①)
 e = html.escape
 sys.stdout.reconfigure(errors='replace')   # 콘솔이 cp949 라도 '—' 같은 글자에서 멈추지 않게
@@ -198,6 +199,7 @@ def docx_to_model(path, note_dir=None):
         st = style(el)
         runs = para_runs(el)
         text = ''.join(r.get('t', '') for r in runs).strip()
+        if text.startswith(NUM_NOTE): break
         imgs = [r for r in runs if 'img' in r]
         runs = [r for r in runs if 'img' not in r]
         if st == 'title':
