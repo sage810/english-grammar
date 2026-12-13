@@ -8,6 +8,7 @@
 @font-face{font-family:'NEXON Lv2 Gothic';font-weight:400;src:url(../fonts/NEXONLv2Gothic-Regular.subset.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'KoPubWorld Dotum';font-weight:500;src:url(../fonts/KoPubWorldDotum-Medium.subset.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'NEXON Lv2 Gothic';font-weight:700;src:url(../fonts/NEXONLv2Gothic-Bold.subset.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'CookieRun Hangul';font-weight:400;src:url(../fonts/CookieRun-400.woff2) format('woff2');font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}   /* 한글 글자에만 쓰이는 쿠키런 — 뒤에 둔 글꼴이 영어를 맡는다 */
 :root{--ink:#4b3b6b;--paper:#fffdf7;--page:#e7e3f7;--grid:#d8d2ee;--soft:#fffaee;--muted:#5f4f86;--line:rgba(75,59,107,.16);--guide:rgba(75,59,107,.28);--sh:rgba(75,59,107,.18);--focus:#d9488f}
 *{box-sizing:border-box}
 body{margin:0;padding:24px 16px 48px;color:var(--ink);font-family:'NEXON Lv2 Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
@@ -66,6 +67,15 @@ main{padding:20px 20px 32px}
 .part ul ul ul ul{list-style:'– '}
 /* 용어·칸 제목: 넥슨 Lv2 고딕 Bold (피드백) */
 .part strong{font-family:'NEXON Lv2 Gothic','Malgun Gothic',sans-serif;font-weight:700}
+.part mark{padding:0 2px;border-radius:4px;background:var(--accent);color:inherit}   /* 원고 밑줄 → 형광펜(묶음 색) */
+.gloss{display:flex;flex-wrap:wrap;column-gap:.7em;row-gap:6px}.gloss .g{display:inline-flex;flex-direction:column}   /* 암기 줄 짝맞춤: 밑줄 글자(위) ↔ 영어 단어(아래) 시작점 맞춤 */
+.gloss .e{position:relative;align-self:flex-start;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.gloss .e input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.gloss .e span{display:inline-block;padding:0 2px;border-radius:4px;background:var(--tint);outline:1.5px dashed var(--guide);outline-offset:-1.5px;color:transparent}   /* 가린 영어: 자리만 남긴 빈칸 */
+.gloss .e input:checked + span{background:none;outline-style:solid;color:inherit}   /* 보이는 영어: 실선 테두리로 다시 누를 수 있음을 표시 */
+.gloss-ctl{margin:-4px 0 12px;text-align:center}.gloss-ctl button{margin:0 4px;padding:4px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--soft);box-shadow:2px 2px 0 var(--sh);color:var(--ink);font-family:'CookieRun',sans-serif;font-size:14px;font-weight:400;cursor:pointer}
+.gloss-ctl button:hover{background:var(--accent)}.gloss-ctl button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--sh)}.gloss-ctl button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gloss .e input:focus-visible + span{outline:2px solid var(--focus)}
 /* 원본과 다르게 고친 곳 */
 .fix{display:inline-block;font-family:'NEXON Lv2 Gothic','Malgun Gothic',sans-serif;font-weight:400;margin-left:4px;padding:0 6px;border:1.5px dashed var(--focus);border-radius:6px;color:#a3356b;font-size:13px;line-height:1.6}
 /* 빈 칸: 첫 화면 '준비 중' 꼬리표와 같은 모양 */
@@ -83,6 +93,7 @@ pre code{padding:0;background:none}
 table{width:100%;margin:12px 0;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 12px;border:2px solid var(--line);text-align:left;vertical-align:top}
 #s-8-2-1 table:first-of-type td{font-family:'Maplestory','NEXON Lv2 Gothic',sans-serif;font-weight:300}   /* 8.2 to부정사만 받는 동사 목록: 메이플스토리 (요청) */
+#s-8-2-1 table:nth-of-type(2) td{font-family:'CookieRun Hangul','Maplestory','NEXON Lv2 Gothic',sans-serif;font-weight:300}   /* 8.2 암기 문장: 한글 쿠키런 Regular · 영어 메이플스토리 Light (요청) */
 th{background:var(--tint)}
 img{max-width:100%;height:auto}
 

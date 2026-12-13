@@ -2,7 +2,7 @@
 # - 원고 한 개 = 단원 한 개. 안에 주제가 쭉 이어진다: 제목(4.1 …) → 위치 줄(·중요도·토익 포인트) → 제목 1(칸 이름)
 #   → 글머리 목록(단계 = 들여쓰기, 굵게 = 용어) · 그림 · 표 → 다음 제목(4.2 …) …
 # - 단원 페이지(verb/4/index.html)에서 원고에 있는 주제마다 <article id="n-4-1"> 의 공부 칸만 바꾼다. 머리·이전/다음·목차는 그대로
-# - 분홍 [원본과 다름 …] 글 → <span class="fix">, 그림은 단원 폴더에 4-1-fig-1.png … 로 저장
+# - 분홍 [원본과 다름 …] 글 → <span class="fix">, 밑줄 → <mark>, 그림은 단원 폴더에 4-1-fig-1.png … 로 저장
 # - 원고 제목이 노트 제목과 다르면 알리기만 한다 (목차 이름은 scripts/index-data.json 에서 고친다)
 import sys, os, re, zipfile, struct, html
 import xml.etree.ElementTree as ET
@@ -98,27 +98,28 @@ def docx_to_model(path, note_dir=None):
         return styles.get(s.get(W + 'val'), s.get(W + 'val').lower()) if s is not None else 'normal'
 
     def run_fmt(r):
-        rp = r.find(W + 'rPr'); b = False; color = ''
+        rp = r.find(W + 'rPr'); b = False; u = False; color = ''
         if rp is not None:
             x = rp.find(W + 'b'); b = x is not None and x.get(W + 'val') not in ('0', 'false')
+            x = rp.find(W + 'u'); u = x is not None and x.get(W + 'val') not in ('none', '0', 'false')
             c = rp.find(W + 'color'); color = (c.get(W + 'val') or '').upper() if c is not None else ''
-        return b, color
+        return b, u, color
 
     images = []
 
     def para_runs(p):
         out = []
-        def add(t, b=False, fix=False, href=None, color=''):
-            if out and not out[-1].get('br') and not out[-1].get('html') and (out[-1]['b'], out[-1]['fix'], out[-1].get('href')) == (b, fix, href):
+        def add(t, b=False, fix=False, href=None, color='', u=False):
+            if out and not out[-1].get('br') and not out[-1].get('html') and (out[-1]['b'], out[-1]['fix'], out[-1].get('href'), out[-1].get('u', False)) == (b, fix, href, u):
                 out[-1]['t'] += t
             else:
-                out.append({'t': t, 'b': b, 'fix': fix, 'href': href, 'color': color})
+                out.append({'t': t, 'b': b, 'fix': fix, 'href': href, 'color': color, 'u': u})
         def walk_run(r, href=None):
-            b, color = run_fmt(r)
+            b, u, color = run_fmt(r)
             for c in r:
                 tag = c.tag.split('}')[1]
-                if tag == 't': add(c.text or '', b, color == FIX_COLOR, href, color)
-                elif tag == 'tab': add(' ', b, color == FIX_COLOR, href, color)
+                if tag == 't': add(c.text or '', b, color == FIX_COLOR, href, color, u)
+                elif tag == 'tab': add(' ', b, color == FIX_COLOR, href, color, u)
                 elif tag == 'br': out.append({'br': True})
                 elif tag == 'drawing':
                     blip = c.find('.//' + A + 'blip')
@@ -282,8 +283,35 @@ def runs_html(runs):
         if r.get('b'):
             lead = len(x) - len(x.lstrip(' ')); trail = len(x) - len(x.rstrip(' '))
             x = ' ' * lead + f'<strong>{x.strip(" ")}</strong>' + ' ' * trail if x.strip(' ') else x
+        if r.get('u'):
+            lead = len(x) - len(x.lstrip(' ')); trail = len(x) - len(x.rstrip(' '))
+            x = ' ' * lead + f'<mark>{x.strip(" ")}</mark>' + ' ' * trail if x.strip(' ') else x
         h += x
     return h
+
+
+def gloss_html(top, bottom):
+    # 암기 줄 짝맞춤: 밑줄 글자가 있는 한 칸 줄 + 바로 아래 영어 줄 → 밑줄 글자마다 영어 덩어리 하나씩 위아래로 묶는다.
+    # 영어는 처음엔 가려 두고 누르면 보인다(체크박스, 다시 누르면 가림). 짝맞춤 줄이 든 표 바로 아래(표 밖)엔 모두 가리기·보이기 버튼
+    # 영어는 공백으로 나누되 쉼표 뒤 공백(decide, decline)은 한 덩어리. 개수가 안 맞으면 None (원래대로 두 줄)
+    if len(top) != 1 or len(bottom) != 1 or top[0]['th'] or bottom[0]['th']: return None
+    tr, br = top[0]['runs'], bottom[0]['runs']
+    if not any(r.get('u') for r in tr) or any(r.get('br') or r.get('html') for r in tr + br) or any(r.get('u') for r in br): return None
+    segs = []
+    for r in tr:
+        if r.get('u') and r['t'].strip(): segs.append([r])
+        elif segs: segs[-1].append(r)
+        elif r['t'].strip(): return None   # 첫 밑줄 앞에 글자가 있으면 짝을 정할 수 없다
+    words = re.split(r'(?<!,)\s+', ''.join(r['t'] for r in br).strip())
+    if len(words) != len(segs) or len(segs) < 2: return None
+    return '<span class="gloss">' + ''.join(
+        f'<span class="g"><span class="k">{runs_html(clean(sg))}</span><label class="e"><input type="checkbox" aria-label="영어 보기"><span>{e(w)}</span></label></span>' for sg, w in zip(segs, words)) + '</span>'
+
+
+def gloss_buttons():
+    js = "this.parentElement.previousElementSibling.querySelectorAll('.gloss input').forEach(x=>x.checked=%s)"
+    return (f'<div class="gloss-ctl"><button type="button" onclick="{js % "false"}">모두 가리기</button>'
+            f'<button type="button" onclick="{js % "true"}">모두 보이기</button></div>')
 
 
 def fig_html(f, ind):
@@ -323,9 +351,17 @@ def block_html(b, ind):
             out.append(f'{ind}  <thead><tr>' + ''.join(f'<th scope="col">{runs_html(c["runs"])}</th>' for c in head) + '</tr></thead>')
             rows = rows[1:]
         out.append(f'{ind}  <tbody>')
-        for r in rows:
+        i = 0; glossed = False
+        while i < len(rows):
+            r = rows[i]
+            g = gloss_html(r, rows[i + 1]) if i + 1 < len(rows) else None
+            if g:
+                out.append(f'{ind}    <tr><td>{g}</td></tr>'); i += 2; glossed = True; continue
             out.append(f'{ind}    <tr>' + ''.join((f'<th scope="row">{runs_html(c["runs"])}</th>' if c['th'] else f'<td>{runs_html(c["runs"])}</td>') for c in r) + '</tr>')
+            i += 1
         out.append(f'{ind}  </tbody>\n{ind}</table>')
+        if glossed:
+            out.append(ind + gloss_buttons())
         return '\n'.join(out)
     return ''
 
