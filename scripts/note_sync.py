@@ -17,6 +17,7 @@ SITE_URL = 'https://sage810.github.io/english-grammar/'
 FIX_COLOR = 'A3356B'
 MUTED = '5F4F86'
 EMPTY = '아직 비어 있어요.'
+OUTLINE = re.compile(r'\d+\.\s|\(\d+\)|[①-⑳]')   # 원고 번호 단계 머리 (1. › (1) › ①)
 e = html.escape
 sys.stdout.reconfigure(errors='replace')   # 콘솔이 cp949 라도 '—' 같은 글자에서 멈추지 않게
 
@@ -260,7 +261,21 @@ def docx_to_model(path, note_dir=None):
                 host['runs'] += [{'t': '', 'br': True}] + clean(runs); continue
         stack = []
         if text == EMPTY: continue
-        sec['blocks'].append({'t': 'p', 'runs': clean(runs)})
+        groups, cur = [], []   # 줄 바꿈 뒤에 번호(1. (1) ①)가 오면 거기서 문단을 나눈다 — 번호 단계 들여쓰기가 맞게
+        for r in runs:
+            if r.get('br'):
+                groups.append(cur); cur = []; continue
+            cur.append(r)
+        groups.append(cur)
+        blocks = []
+        for g in groups:
+            gt = ''.join(r.get('t', '') for r in g).lstrip()
+            if blocks and not OUTLINE.match(gt): blocks[-1] += [{'br': True}] + g
+            else: blocks.append(g)
+        for i, g in enumerate(blocks):
+            raw = ''.join(r.get('t', '') for r in g if not r.get('br'))
+            lead = 0 if i else len(raw) - len(raw.lstrip(' '))   # 문단 맨 앞 공백·Tab 들여쓰기는 살린다
+            if clean(g): sec['blocks'].append({'t': 'p', 'runs': ([{'t': ' ' * lead}] if lead else []) + clean(g)})
     for it in model['items']:
         for s in it['sections']:
             if not s['blocks']: s['blocks'] = [{'t': 'empty'}]
@@ -283,6 +298,9 @@ def runs_html(runs):
         if r.get('br'): h += '<br>'; continue
         if r.get('html'): h += r['html']; continue
         t = r['t']
+        if not h or h.endswith('<br>'):   # 줄 맨 앞 공백·Tab = 원고의 들여쓰기 → 보이는 빈칸으로 (언제나 살린다)
+            n = len(t) - len(t.lstrip(' '))
+            if n: h += '&nbsp;' * n; t = t[n:]
         if r.get('fix'):
             inner = t.strip().strip('[]').strip()
             h += (' ' if h and not h.endswith(' ') else '') + f'<span class="fix">{e(inner)}</span>'
