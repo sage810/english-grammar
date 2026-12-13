@@ -83,6 +83,10 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 computer theory(https://github.com/sage810/computer-theory)와 같은 구성의 사이트다. 디자인·스크립트·원고 방식을 그쪽에서 옮겼고 내용만 영문법이다.
 용어: **묶음**(맨 위 탭 5개) › **단원**(1~16, 단원마다 노트 한 페이지) › **주제**(`단원.순번`, 예: 4.1).
 
+### napkin (저장소 요령 모음)
+
+- 세션을 시작하면 `.claude/napkin.md`(이 저장소에서 반복된 실수·요령)를 읽고 따른다 — napkin 스킬(`.claude/skills/napkin/`, info class 에서 원본 그대로 가져옴, github.com/blader/napkin, MIT). 새로 배운 요령은 거기에 정리한다.
+
 ### 이력관리 (git)
 
 - 커밋 메시지는 **한글**로 작성한다.
