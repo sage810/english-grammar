@@ -61,6 +61,15 @@ main{padding:20px 20px 32px}
 .part p.n1{font-size:19px}.part p.n2{font-size:17px}   /* 번호 문단 크기: 1. 2. 3. 19px · (1) (2) 17px (피드백) */
 .part ul,.part ol{margin:0;padding-left:24px}
 .part li + li{margin-top:4px}
+/* [예문] 접고 펴기 (피드백): 처음엔 접힘, 누르면 아래 예문 문단이 펼쳐짐 */
+.part details.ex{margin:8px 0 16px}
+.part details.ex > summary{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 10px;border:2px solid var(--line);border-radius:8px;background:var(--soft);font-size:15px;line-height:1.4;cursor:pointer;list-style:none;user-select:none}
+.part details.ex > summary::-webkit-details-marker{display:none}
+.part details.ex > summary::before{content:'';width:6px;height:6px;margin-right:2px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .15s ease-out}
+.part details.ex[open] > summary::before{transform:rotate(45deg)}
+.part details.ex .cnt{font-size:12px;color:var(--muted)}
+@media (hover:hover){.part details.ex > summary:hover{background:var(--tint)}}
+#s-3-1-1 > table:first-of-type td{line-height:1.9}   /* 3.1 '종류' 표: 줄 사이 여백 (피드백) */
 .part .in1{margin-left:24px}.part .in2{margin-left:48px}   /* 원고 번호 단계 들여쓰기: (1) 한 단계, ① 두 단계 (1. 은 그대로) */
 .part li > ul,.part li > ol{margin-top:4px}
 .part ul ul{list-style:circle}

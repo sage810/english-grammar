@@ -396,13 +396,40 @@ def block_html(b, ind):
             g = gloss_html(r, rows[i + 1]) if i + 1 < len(rows) else None
             if g:
                 out.append(f'{ind}    <tr><td>{g}</td></tr>'); i += 2; glossed = True; continue
-            out.append(f'{ind}    <tr>' + ''.join((f'<th scope="row">{runs_html(c["runs"])}</th>' if c['th'] else f'<td>{runs_html(c["runs"])}</td>') for c in r) + '</tr>')
+            out.append(f'{ind}    <tr>' + ''.join((f'<th scope="row">{runs_html(cell_indent(c["runs"]))}</th>' if c['th'] else f'<td>{runs_html(cell_indent(c["runs"]))}</td>') for c in r) + '</tr>')
             i += 1
         out.append(f'{ind}  </tbody>\n{ind}</table>')
         if glossed:
             out.append(ind + gloss_buttons())
         return '\n'.join(out)
     return ''
+
+
+def cell_indent(runs):
+    # 표 칸 안에서 들여쓰기 없이 (1) 로 시작하는 줄은 4칸, ① 은 8칸 들여쓴다 (번호 단계 규칙, 피드백). 이미 들여쓴 줄은 그대로
+    out, start = [], True
+    for r in runs:
+        if r.get('br'): out.append(r); start = True; continue
+        t = r.get('t', '')
+        if start and t:
+            n = 4 if re.match(r'\(\d+\)', t) else 8 if re.match('[①-⑳]', t) else 0
+            if n: r = dict(r, t=' ' * n + t)
+            start = False
+        out.append(r)
+    return out
+
+
+def example_block(bl, k):
+    # [예문] 문단 → 누르면 접고 펴는 <details>(처음엔 접힘, 피드백). 바로 아래 보통 문단들을 다음 표·목록·번호·[예문] 전까지 담는다
+    if bl[k]['t'] != 'p' or ''.join(r.get('t', '') for r in bl[k]['runs']).strip() != '[예문]': return None
+    j = k + 1
+    while j < len(bl) and bl[j]['t'] == 'p' and outline_depth(bl[j]) is None and example_block(bl, j) is None: j += 1
+    if j == k + 1: return None
+    lines = bl[k + 1:j]
+    n = sum(1 for b in lines if not re.search('[가-힣]', ''.join(r.get('t', '') for r in b['runs'])))   # 영어 문장 수
+    body = '\n'.join(block_html(b, '          ') for b in lines)
+    return j, (f'        <details class="ex">\n          <summary>[예문]<span class="cnt">{n}문장</span></summary>\n'
+               f'{body}\n        </details>')
 
 
 def outline_depth(b):
@@ -428,7 +455,10 @@ def sections_html(sections, slug):
             if d is not None: depth = d
             run = 0
             while k + run < len(bl) and bl[k + run]['t'] == 'img': run += 1
-            if run >= 2:   # 그림이 연달아 있으면 가로 한 줄로 (<div class="figs">)
+            ex = example_block(bl, k)
+            if ex:
+                k, html = ex
+            elif run >= 2:   # 그림이 연달아 있으면 가로 한 줄로 (<div class="figs">)
                 html = '        <div class="figs">\n' + '\n'.join(fig_html(f, '          ') for f in bl[k:k + run]) + '\n        </div>'
                 k += run
             else:
