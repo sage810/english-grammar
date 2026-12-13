@@ -68,6 +68,7 @@ main{padding:20px 20px 32px}
 .part details.ex > summary::before{content:'';width:6px;height:6px;margin-right:2px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .15s ease-out}
 .part details.ex[open] > summary::before{transform:rotate(45deg)}
 .part details.ex .cnt{font-size:12px;color:var(--muted)}
+.part details.ex p.en{margin-bottom:0}.part details.ex p.ko{margin-top:8px}   /* 영어 문장 → 바로 아래 해석은 간격 절반 (피드백) */
 @media (hover:hover){.part details.ex > summary:hover{background:var(--tint)}}
 #s-3-1-1 > table:first-of-type td{line-height:1.9}   /* 3.1 '종류' 표: 줄 사이 여백 (피드백) */
 .part .in1{margin-left:24px}.part .in2{margin-left:48px}   /* 원고 번호 단계 들여쓰기: (1) 한 단계, ① 두 단계 (1. 은 그대로) */

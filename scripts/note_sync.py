@@ -426,8 +426,13 @@ def example_block(bl, k):
     while j < len(bl) and bl[j]['t'] == 'p' and outline_depth(bl[j]) is None and example_block(bl, j) is None: j += 1
     if j == k + 1: return None
     lines = bl[k + 1:j]
-    n = sum(1 for b in lines if not re.search('[가-힣]', ''.join(r.get('t', '') for r in b['runs'])))   # 영어 문장 수
-    body = '\n'.join(block_html(b, '          ') for b in lines)
+    ko = [bool(re.search('[가-힣]', ''.join(r.get('t', '') for r in b['runs']))) for b in lines]
+    n = ko.count(False)   # 영어 문장 수
+    html = [block_html(b, '          ') for b in lines]
+    for i in range(len(lines) - 1):   # 영어 문장 바로 다음 한국어 해석은 영어 쪽으로 붙인다 (피드백)
+        if not ko[i] and ko[i + 1]:
+            html[i] = html[i].replace('<p>', '<p class="en">', 1); html[i + 1] = html[i + 1].replace('<p>', '<p class="ko">', 1)
+    body = '\n'.join(html)
     return j, (f'        <details class="ex">\n          <summary>[예문]<span class="cnt">{n}문장</span></summary>\n'
                f'{body}\n        </details>')
 
