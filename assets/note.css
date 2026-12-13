@@ -79,7 +79,7 @@ main{padding:20px 20px 32px}
 /* 용어·굵게: 한글 쿠키런 Bold · 영어 메이플스토리 Bold (피드백) */
 .part strong{font-family:'CookieRun Hangul','Maplestory','Malgun Gothic',sans-serif;font-weight:700}
 .part mark{padding:0 2px;border-radius:4px;background:var(--accent);color:inherit}   /* 원고 밑줄 → 형광펜(묶음 색) */
-.part mark.hy{background:#fdeeb5}.part mark.hp{background:#fbd9e7}.part mark.hm{background:#cdeee0}   /* Word 형광펜 → 어느 묶음에서나 같은 세 색: 노랑·분홍·민트 (사용자가 A·B·C 중 B '한 톤 연하게'를 고름) */
+.part mark.hy{background:#fdeeb5}.part mark.hp{background:#fbd9e7}.part mark.hm{background:#cdeee0}.part mark.hv{background:#e2d7f8}.part mark.hs{background:#cde4f8}   /* Word 형광펜 → 어느 묶음에서나 같은 다섯 색: 노랑·분홍·민트·보라·하늘 (사용자가 A·B·C 중 B '한 톤 연하게'를 고름) */
 .gloss{display:flex;flex-wrap:wrap;column-gap:.7em;row-gap:6px}.gloss .g{display:inline-flex;flex-direction:column}   /* 암기 줄 짝맞춤: 밑줄 글자(위) ↔ 영어 단어(아래) 시작점 맞춤 */
 .gloss .e{position:relative;align-self:flex-start;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .gloss .e input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
