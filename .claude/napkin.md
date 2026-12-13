@@ -22,7 +22,9 @@
    Do instead: 캡처 파일 이름은 영문(`cookierun-400.png`), 경로는 Windows 형식(`C:\…\scratchpad\x.png`).
 2. **[2026-12-13] Python 출력이 콘솔(cp949)에서 깨지거나 멈춤**
    Do instead: `PYTHONIOENCODING=utf-8 python -I …`, 한글 결과는 파일로 써서 읽거나 `git diff` 로 본다.
-3. **[2026-12-13] 여러 줄 문자열 치환(assert count==1)이 `f'…\n…'` 같은 리터럴 백슬래시 때문에 안 맞음**
+3. **[2026-12-13] 원고가 Word 에 열려 있음(`~$8 동명사.docx` 잠금 파일)**
+   Do instead: 원고를 scratchpad 에 `8.docx` 로 복사해 `note_sync.py` 에 그 경로를 넘긴다 — 결과는 같고 Word 를 닫아 달라고 할 필요 없다.
+4. **[2026-12-13] 여러 줄 문자열 치환(assert count==1)이 `f'…\n…'` 같은 리터럴 백슬래시 때문에 안 맞음**
    Do instead: 작은 단위로 나눠 치환하고 백슬래시는 `chr(92)` 로 이어 붙인다. 작은 수정은 Edit 도구.
 
 ## Domain Behavior Guardrails
