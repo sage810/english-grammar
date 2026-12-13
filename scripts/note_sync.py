@@ -18,6 +18,7 @@ FIX_COLOR = 'A3356B'
 MUTED = '5F4F86'
 EMPTY = '아직 비어 있어요.'
 HILITE = {'yellow': 'hy', 'magenta': 'hp', 'red': 'hp', 'green': 'hm', 'darkCyan': 'hm', 'darkGreen': 'hm', 'darkMagenta': 'hv', 'blue': 'hs', 'cyan': 'hs', 'darkBlue': 'hs'}   # Word 형광펜 색 → 노트 형광펜 class
+SHADE = {'FDEEB5': 'hy', 'FBD9E7': 'hp', 'CDEEE0': 'hm', 'E2D7F8': 'hv', 'CDE4F8': 'hs'}   # 원고의 '형광 …' 글자 스타일(또는 같은 색 글자 음영) → 노트 형광펜 class
 OUTLINE = re.compile(r'\d+\.\s|\(\d+\)|[①-⑳]')   # 원고 번호 단계 머리 (1. › (1) › ①)
 e = html.escape
 sys.stdout.reconfigure(errors='replace')   # 콘솔이 cp949 라도 '—' 같은 글자에서 멈추지 않게
@@ -71,9 +72,13 @@ def docx_to_model(path, note_dir=None):
     z = zipfile.ZipFile(path)
     doc = ET.fromstring(z.read('word/document.xml'))
     styles = {}
+    rstyle_hl = {}   # 글자 스타일 id → 형광펜 class (스타일의 음영 색으로 알아본다)
     if 'word/styles.xml' in z.namelist():
         for st in ET.fromstring(z.read('word/styles.xml')).findall(W + 'style'):
             styles[st.get(W + 'styleId')] = st.find(W + 'name').get(W + 'val').lower()
+            sh = st.find(f'{W}rPr/{W}shd')
+            if st.get(W + 'type') == 'character' and sh is not None and (sh.get(W + 'fill') or '').upper() in SHADE:
+                rstyle_hl[st.get(W + 'styleId')] = SHADE[sh.get(W + 'fill').upper()]
     fmt = {}   # (numId, ilvl) → 'bullet' | 'decimal' …
     lvl_left = {}   # (numId, ilvl) → 목록 정의의 왼쪽 들여쓰기 (단계는 Word 에 보이는 들여쓰기로 정한다)
     if 'word/numbering.xml' in z.namelist():
@@ -106,6 +111,10 @@ def docx_to_model(path, note_dir=None):
             x = rp.find(W + 'u'); u = x is not None and x.get(W + 'val') not in ('none', '0', 'false')
             x = rp.find(W + 'highlight')   # Word 형광펜: 노랑 → hy, 분홍(자홍·빨강) → hp, 연두·청록 → hm, 자주 → hv(보라), 파랑·옥색 → hs(하늘) (밑줄보다 먼저)
             if x is not None: u = HILITE.get(x.get(W + 'val'), u)
+            x = rp.find(W + 'rStyle')   # '형광 노랑' 같은 글자 스타일, 또는 같은 색을 직접 넣은 글자 음영
+            if x is not None: u = rstyle_hl.get(x.get(W + 'val'), u)
+            x = rp.find(W + 'shd')
+            if x is not None: u = SHADE.get((x.get(W + 'fill') or '').upper(), u)
             c = rp.find(W + 'color'); color = (c.get(W + 'val') or '').upper() if c is not None else ''
         return b, u, color
 
