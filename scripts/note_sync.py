@@ -322,7 +322,10 @@ def runs_html(runs):
             cls = f' class="{r["u"]}"' if isinstance(r['u'], str) else ''
             x = ' ' * lead + f'<mark{cls}>{x.strip(" ")}</mark>' + ' ' * trail if x.strip(' ') else x
         h += x
-    return h
+    while True:   # 같은 색 형광펜이 띄어쓰기만 두고 이어지면 한 줄로 잇는다 (굵게가 섞여 run 이 나뉜 경우)
+        h2 = re.sub(r'(<mark class="(h.)">(?:(?!</?mark).)*)</mark>( +)<mark class="">', r'', h)
+        if h2 == h: return h
+        h = h2
 
 
 def gloss_html(top, bottom):
