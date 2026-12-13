@@ -82,6 +82,7 @@ pre{overflow-x:auto;padding:12px 16px;border:2px solid var(--ink);border-radius:
 pre code{padding:0;background:none}
 table{width:100%;margin:12px 0;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 12px;border:2px solid var(--line);text-align:left;vertical-align:top}
+#s-8-2-1 table:first-of-type td{font-family:'Maplestory','NEXON Lv2 Gothic',sans-serif;font-weight:300}   /* 8.2 to부정사만 받는 동사 목록: 메이플스토리 (요청) */
 th{background:var(--tint)}
 img{max-width:100%;height:auto}
 
