@@ -245,7 +245,14 @@ def docx_to_model(path, note_dir=None):
                 stack.append((lvl, new))
             stack[-1][1]['items'].append({'runs': clean(runs), 'children': [], 'figs': []})
             continue
-        if stack and left and text != EMPTY:   # 목록 안에서 번호 없이 들여쓴 계속 줄 → 그 깊이의 앞 항목에 줄바꿈으로 붙인다
+        if text.lstrip().startswith('-') and not text.lstrip().startswith('--'):   # 글머리표 대신 직접 친 '-' 로 시작하는 줄 → 글머리표 항목
+            body = clean(runs)
+            body = clean([dict(body[0], t=body[0]['t'][1:])] + body[1:])
+            if not (stack and stack[0][1].get('dash')):
+                new = {'t': 'list', 'ordered': False, 'items': [], 'dash': True}; sec['blocks'].append(new); stack = [(0, new)]
+            stack = stack[:1]; stack[0][1]['items'].append({'runs': body, 'children': [], 'figs': []}); continue
+        first = int(ind.get(W + 'firstLine') or 0) if ind is not None else 0
+        if stack and (left or (first and stack[0][1].get('dash'))) and text != EMPTY:   # 목록 안에서 번호 없이 들여쓴 계속 줄 → 그 깊이의 앞 항목에 줄바꿈으로 붙인다 ('-' 항목 뒤는 첫 줄 들여쓰기도)
             lvl = max(0, round(left / 400) - 1)
             host = next((lst['items'][-1] for lv, lst in reversed(stack) if lv <= lvl and lst['items']), None)
             if host is not None:
