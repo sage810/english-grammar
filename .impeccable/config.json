@@ -21,6 +21,15 @@
         ],
         "createdAt": "2026-11-21T05:51:51.738Z",
         "reason": "user confirmed: 레트로 창(바깥 창 안에 과목 머리·안내 상자) 구조를 사용자가 선택하고 유지 지시 — info-lesson과 같은 창 속 카드 구성"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/note.css"
+        ],
+        "createdAt": "2026-12-13T06:12:49.698Z",
+        "reason": "user confirmed: 표 칸 사이 세로 구분선(tr > * + *, 흐릿한 2px --line)이며 카드 강조선 아님. 사용자가 시안 A 를 고르고 '점선은 하지 마'로 실선을 지정"
       }
     ]
   }
