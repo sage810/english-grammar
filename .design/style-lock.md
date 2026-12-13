@@ -28,6 +28,7 @@ computer theory 의 style-lock 을 옮긴 것이다(사용자가 "디자인도 �
 | 묶음 색 | 품사와 문장 `#a9dce4` · 동사 `#f9cade` · 준동사 `#fbe6a2` · 비교·전치사·접속사·관계사 `#d6c4f5` · 가정법·특수 구문 `#c5e8c0` | 단원 머리 연한 색: `#e3f3f6` · `#fdeaf2` · `#fdf5d9` · `#f0e9fc` · `#e7f5e4`. 앞의 셋은 computer theory 와 같고 뒤의 둘(제목줄 그라데이션의 연보라, 연두)은 탭이 다섯이라 더함. 값은 `scripts/index-data.json` |
 | 제목줄 | `linear-gradient(90deg,#f9cade,#d6c4f5 55%,#c4d8f7)` | info-lesson과 같음 |
 | 포커스 | `#d9488f` | |
+| 본문 형광펜(2026-12-13, 사용자가 3벌 중 '한 톤 연하게'를 고름) | 노랑 `#fdeeb5` · 분홍 `#fbd9e7` · 민트 `#cdeee0` | Word 형광펜으로 칠한 글자. 밑줄은 묶음 색 |
 | '준비 중' 점선 | `#8b7cb8` | |
 
 ## 타이포

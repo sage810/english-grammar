@@ -17,6 +17,7 @@ SITE_URL = 'https://sage810.github.io/english-grammar/'
 FIX_COLOR = 'A3356B'
 MUTED = '5F4F86'
 EMPTY = '아직 비어 있어요.'
+HILITE = {'yellow': 'hy', 'magenta': 'hp', 'red': 'hp', 'darkMagenta': 'hp', 'green': 'hm', 'cyan': 'hm', 'darkCyan': 'hm', 'darkGreen': 'hm'}   # Word 형광펜 색 → 노트 형광펜 class
 OUTLINE = re.compile(r'\d+\.\s|\(\d+\)|[①-⑳]')   # 원고 번호 단계 머리 (1. › (1) › ①)
 e = html.escape
 sys.stdout.reconfigure(errors='replace')   # 콘솔이 cp949 라도 '—' 같은 글자에서 멈추지 않게
@@ -103,6 +104,8 @@ def docx_to_model(path, note_dir=None):
         if rp is not None:
             x = rp.find(W + 'b'); b = x is not None and x.get(W + 'val') not in ('0', 'false')
             x = rp.find(W + 'u'); u = x is not None and x.get(W + 'val') not in ('none', '0', 'false')
+            x = rp.find(W + 'highlight')   # Word 형광펜: 노랑 → hy, 분홍(자홍·빨강) → hp, 연두·청록 → hm (밑줄보다 먼저)
+            if x is not None: u = HILITE.get(x.get(W + 'val'), u)
             c = rp.find(W + 'color'); color = (c.get(W + 'val') or '').upper() if c is not None else ''
         return b, u, color
 
@@ -316,7 +319,8 @@ def runs_html(runs):
             x = ' ' * lead + f'<strong>{x.strip(" ")}</strong>' + ' ' * trail if x.strip(' ') else x
         if r.get('u'):
             lead = len(x) - len(x.lstrip(' ')); trail = len(x) - len(x.rstrip(' '))
-            x = ' ' * lead + f'<mark>{x.strip(" ")}</mark>' + ' ' * trail if x.strip(' ') else x
+            cls = f' class="{r["u"]}"' if isinstance(r['u'], str) else ''
+            x = ' ' * lead + f'<mark{cls}>{x.strip(" ")}</mark>' + ' ' * trail if x.strip(' ') else x
         h += x
     return h
 
