@@ -3,7 +3,7 @@
 토익 대비 중학 영문법 공부 노트를 모아 두는 저장소입니다.
 
 - 사이트: https://sage810.github.io/english-grammar/
-- 첫 화면: `index.html` (묶음 탭 5개 → 단원 16개 → 주제 102개 → 중요도 · 토익 포인트)
+- 첫 화면: `index.html` (묶음 탭 5개 → 단원 16개 → 주제 101개 → 중요도 · 토익 포인트)
 - 묶음별 주소: `#basic` 품사와 문장(1~3단원), `#verb` 동사(4~6), `#verbal` 준동사(7~10), `#link` 비교·전치사·접속사·관계사(11~14), `#special` 가정법·특수 구문(15~16)
 - 단원 노트: `basic/1/`, `verb/4/`, `link/13/` … 단원마다 `index.html` 한 장 (16장). 안에 그 단원 주제가 쭉 이어지고 자리는 `#n-4-1`. 모양은 `assets/note.css` 하나로 같이 바뀜
 - 디자인과 구성은 [computer-theory](https://github.com/sage810/computer-theory) 와 같습니다.

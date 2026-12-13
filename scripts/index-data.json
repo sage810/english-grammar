@@ -34,8 +34,7 @@
     {"t":"혼동 동사","star":2,"lc":false,"d":["rise/raise, lie/lay"]},
     {"t":"2형식 동사 (감각동사 + 형용사)","star":3,"lc":false,"d":["토익에서는 remain/become/seem + 형용사 형태로 출제"]},
     {"t":"4형식 동사 (수여동사)","star":2,"lc":false,"d":["수동태 be offered/given + 명사"]},
-    {"t":"5형식 동사","star":3,"lc":false,"d":["consider/deem + O + 형용사"]},
-    {"t":"형용사를 목적격 보어로 취하는 동사 (make + O + 형용사 포함)","star":3,"lc":false,"d":["keep/find/make + O + 형용사(부사는 안 됨), make ~ available"]}
+    {"t":"5형식 동사","star":3,"lc":false,"d":["consider/deem + O + 형용사"]}
   ]}
 ]},
 {"id":"verb","accent":"#f9cade","tint":"#fdeaf2","name":"동사","areas":[
