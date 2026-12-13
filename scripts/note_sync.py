@@ -302,12 +302,20 @@ def gloss_html(top, bottom):
     if len(top) != 1 or len(bottom) != 1 or top[0]['th'] or bottom[0]['th']: return None
     tr, br = top[0]['runs'], bottom[0]['runs']
     if not any(r.get('u') for r in tr) or any(r.get('br') or r.get('html') for r in tr + br) or any(r.get('u') for r in br): return None
-    segs = []
+    # 밑줄 덩어리는 한글 한 글자마다 한 짝(레인디어 → 레·인·디·어), 숫자·기호는 앞 글자에 붙는다(딘2). 첫 밑줄 앞 글자(<)는 첫 짝에 붙인다
+    segs, pre = [], []
     for r in tr:
-        if r.get('u') and r['t'].strip(): segs.append([r])
+        if r.get('u') and r['t'].strip():
+            for ch in r['t']:
+                if '가' <= ch <= '힣' or not segs: segs.append([dict(r, t=ch)])
+                elif segs[-1][-1].get('u'): segs[-1][-1]['t'] += ch
+                else: segs[-1].append(dict(r, t=ch))
+            if pre: segs[0][:0] = pre; pre = []
         elif segs: segs[-1].append(r)
-        elif r['t'].strip(): return None   # 첫 밑줄 앞에 글자가 있으면 짝을 정할 수 없다
-    words = re.split(r'(?<!,)\s+', ''.join(r['t'] for r in br).strip())
+        else: pre.append(r)
+    eng = ''.join(r['t'] for r in br).strip()
+    words = re.split(r'(?<!,)\s+', eng)
+    if len(words) != len(segs): words = re.split(r'\s*,\s*', eng)   # 모든 단어를 쉼표로 이은 줄(recommend, include, …)은 쉼표로 나눈다
     if len(words) != len(segs) or len(segs) < 2: return None
     return '<span class="gloss">' + ''.join(
         f'<span class="g"><span class="k">{runs_html(clean(sg))}</span><label class="e"><input type="checkbox" aria-label="영어 보기" checked><span>{e(w)}</span></label></span>' for sg, w in zip(segs, words)) + '</span>'
