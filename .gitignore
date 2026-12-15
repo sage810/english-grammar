@@ -19,6 +19,13 @@ token.json
 .netrc
 id_rsa*
 id_ed25519*
+*.ppk
+*.env
+secrets/
+.secrets/
+token.pickle
+.clasprc.json
+.aws/
 
 # ── Claude Code 개인 설정 ──
 .claude/settings.local.json
