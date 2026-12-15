@@ -26,6 +26,10 @@
    Do instead: 원고를 scratchpad 에 `8.docx` 로 복사해 `note_sync.py` 에 그 경로를 넘긴다 — 결과는 같고 Word 를 닫아 달라고 할 필요 없다.
 4. **[2026-12-13] 여러 줄 문자열 치환(assert count==1)이 `f'…\n…'` 같은 리터럴 백슬래시 때문에 안 맞음**
    Do instead: 작은 단위로 나눠 치환하고 백슬래시는 `chr(92)` 로 이어 붙인다. 작은 수정은 Edit 도구.
+5. **[2026-12-15] Git Bash 에서 `git show origin/main:.gitignore` 가 `origin\main;.gitignore` 로 바뀌어 실패(경로 자동 변환)**
+   Do instead: 명령 앞에 `MSYS_NO_PATHCONV=1` 을 붙인다.
+6. **[2026-12-15] 저장소 파일은 CRLF 로 들어 있음 — `.gitattributes` 에 `* text=auto` 를 넣으면 모든 파일이 바뀐 것으로 잡힐 수 있음**
+   Do instead: `.gitattributes` 를 만들지 않는다. 고친 파일은 `file <파일>` 로 CRLF 가 그대로인지 확인.
 
 ## Domain Behavior Guardrails
 1. **[2026-12-13] Word 원고 서식 → 노트: 굵게 `<strong>` · 밑줄 `<mark>`(묶음 색 형광펜) · 분홍 `A3356B` → `<span class="fix">`**
